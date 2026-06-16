@@ -1,22 +1,22 @@
-2026-06-15T23:03:22.985+03:00  INFO 30252 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 30252 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
-2026-06-15T23:03:22.991+03:00 DEBUG 30252 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
-2026-06-15T23:03:22.992+03:00  INFO 30252 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
-2026-06-15T23:03:24.645+03:00  INFO 30252 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-15T23:03:24.711+03:00  INFO 30252 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 0 JPA repository interfaces.
-2026-06-15T23:03:25.715+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
-2026-06-15T23:03:25.744+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-06-15T23:03:25.745+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-06-15T23:03:25.899+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-06-15T23:03:25.900+03:00  INFO 30252 --- [kilimo-chain-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2789 ms
-2026-06-15T23:03:26.210+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-06-15T23:03:26.331+03:00  INFO 30252 --- [kilimo-chain-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
-2026-06-15T23:03:26.429+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-06-15T23:03:27.215+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-06-15T23:03:27.294+03:00  INFO 30252 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-06-15T23:03:27.760+03:00  INFO 30252 --- [kilimo-chain-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@570b2057
-2026-06-15T23:03:27.763+03:00  INFO 30252 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-06-15T23:03:27.833+03:00  WARN 30252 --- [kilimo-chain-api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-06-15T23:03:27.880+03:00  INFO 30252 --- [kilimo-chain-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-06-16T00:00:01.769+03:00  INFO 42012 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 42012 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T00:00:01.800+03:00 DEBUG 42012 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T00:00:01.803+03:00  INFO 42012 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T00:00:04.049+03:00  INFO 42012 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T00:00:04.288+03:00  INFO 42012 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 211 ms. Found 8 JPA repository interfaces.
+2026-06-16T00:00:05.495+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T00:00:05.529+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T00:00:05.530+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T00:00:05.703+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T00:00:05.704+03:00  INFO 42012 --- [kilimo-chain-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3756 ms
+2026-06-16T00:00:06.028+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T00:00:06.130+03:00  INFO 42012 --- [kilimo-chain-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T00:00:06.202+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T00:00:06.814+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T00:00:06.892+03:00  INFO 42012 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T00:00:07.295+03:00  INFO 42012 --- [kilimo-chain-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5f935d49
+2026-06-16T00:00:07.298+03:00  INFO 42012 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T00:00:07.369+03:00  WARN 42012 --- [kilimo-chain-api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-16T00:00:07.405+03:00  INFO 42012 --- [kilimo-chain-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 17.7
@@ -24,43 +24,43 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-06-15T23:03:28.654+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-06-15T23:03:28.663+03:00  INFO 30252 --- [kilimo-chain-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-15T23:03:28.774+03:00  WARN 30252 --- [kilimo-chain-api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-06-15T23:03:29.561+03:00  WARN 30252 --- [kilimo-chain-api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2026-06-16T00:00:10.042+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T00:00:10.398+03:00  INFO 42012 --- [kilimo-chain-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T00:00:11.261+03:00  WARN 42012 --- [kilimo-chain-api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-16T00:00:11.707+03:00  WARN 42012 --- [kilimo-chain-api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: 020e90f5-b8e5-4a3c-b502-551d6ad386ad
+Using generated security password: 5ce00659-b6b3-4087-90e2-453ab516e501
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-06-15T23:03:29.583+03:00  INFO 30252 --- [kilimo-chain-api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-06-15T23:03:29.816+03:00 DEBUG 30252 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2026-06-15T23:03:29.962+03:00  INFO 30252 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
-2026-06-15T23:03:29.983+03:00  INFO 30252 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 8.012 seconds (process running for 9.261)
-2026-06-15T23:19:16.428+03:00  INFO 30252 --- [kilimo-chain-api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-06-15T23:19:16.507+03:00  INFO 30252 --- [kilimo-chain-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-06-15T23:19:16.563+03:00  INFO 30252 --- [kilimo-chain-api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-06-15T23:19:16.609+03:00  INFO 30252 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-06-15T23:19:16.628+03:00  INFO 30252 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-06-15T23:27:55.810+03:00  INFO 30392 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 30392 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
-2026-06-15T23:27:55.821+03:00 DEBUG 30392 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
-2026-06-15T23:27:55.825+03:00  INFO 30392 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
-2026-06-15T23:28:02.212+03:00  INFO 30392 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-15T23:28:02.456+03:00  INFO 30392 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 177 ms. Found 0 JPA repository interfaces.
-2026-06-15T23:28:08.998+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
-2026-06-15T23:28:09.279+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-06-15T23:28:09.324+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-06-15T23:28:09.770+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-06-15T23:28:09.771+03:00  INFO 30392 --- [kilimo-chain-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 13391 ms
-2026-06-15T23:28:10.461+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-06-15T23:28:10.712+03:00  INFO 30392 --- [kilimo-chain-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
-2026-06-15T23:28:10.929+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-06-15T23:28:13.019+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-06-15T23:28:13.140+03:00  INFO 30392 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-06-15T23:28:14.138+03:00  INFO 30392 --- [kilimo-chain-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1412682c
-2026-06-15T23:28:14.144+03:00  INFO 30392 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-06-15T23:28:14.264+03:00  WARN 30392 --- [kilimo-chain-api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-06-15T23:28:14.329+03:00  INFO 30392 --- [kilimo-chain-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-06-16T00:00:11.733+03:00  INFO 42012 --- [kilimo-chain-api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-16T00:00:11.914+03:00 DEBUG 42012 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T00:00:12.461+03:00  INFO 42012 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T00:00:12.482+03:00  INFO 42012 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 11.786 seconds (process running for 12.702)
+2026-06-16T00:07:36.990+03:00  INFO 42012 --- [kilimo-chain-api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-16T00:07:37.061+03:00  INFO 42012 --- [kilimo-chain-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-06-16T00:07:37.108+03:00  INFO 42012 --- [kilimo-chain-api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T00:07:37.157+03:00  INFO 42012 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-16T00:07:37.193+03:00  INFO 42012 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-16T00:08:21.526+03:00  INFO 40600 --- [api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 40600 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T00:08:21.530+03:00 DEBUG 40600 --- [api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T00:08:21.532+03:00  INFO 40600 --- [api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T00:08:23.549+03:00  INFO 40600 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T00:08:23.823+03:00  INFO 40600 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 237 ms. Found 8 JPA repository interfaces.
+2026-06-16T00:08:25.354+03:00  INFO 40600 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T00:08:25.397+03:00  INFO 40600 --- [api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T00:08:25.399+03:00  INFO 40600 --- [api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T00:08:25.576+03:00  INFO 40600 --- [api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T00:08:25.577+03:00  INFO 40600 --- [api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3894 ms
+2026-06-16T00:08:25.940+03:00  INFO 40600 --- [api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T00:08:26.050+03:00  INFO 40600 --- [api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T00:08:26.124+03:00  INFO 40600 --- [api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T00:08:26.841+03:00  INFO 40600 --- [api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T00:08:26.913+03:00  INFO 40600 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T00:08:27.415+03:00  INFO 40600 --- [api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@36f6d25c
+2026-06-16T00:08:27.418+03:00  INFO 40600 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T00:08:27.502+03:00  WARN 40600 --- [api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-16T00:08:27.555+03:00  INFO 40600 --- [api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 17.7
@@ -68,43 +68,69 @@ This generated password is for development use only. Your security configuration
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-06-15T23:28:15.413+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-06-15T23:28:15.429+03:00  INFO 30392 --- [kilimo-chain-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-15T23:28:15.598+03:00  WARN 30392 --- [kilimo-chain-api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-06-15T23:28:17.495+03:00  WARN 30392 --- [kilimo-chain-api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2026-06-16T00:08:30.093+03:00  INFO 40600 --- [api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T00:08:30.475+03:00  INFO 40600 --- [api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T00:08:31.528+03:00  WARN 40600 --- [api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-16T00:08:31.679+03:00 TRACE 40600 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.FarmerController:
+	{POST [/api/farmers/register]}: register(Farmer)
+	{GET [/api/farmers/{id}]}: getFarmerById(Long)
+	{GET [/api/farmers]}: getAllFarmers()
+	{GET [/api/farmers/phone/{phoneNumber}]}: getFarmerByPhone(String)
+	{PUT [/api/farmers/{id}]}: updateFarmer(Long,Farmer)
+2026-06-16T00:08:31.694+03:00 TRACE 40600 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.HarvestController:
+	{GET [/api/harvests/search]}: search(String)
+	{GET [/api/harvests/county/{county}]}: getByCounty(String)
+	{GET [/api/harvests]}: getAvailable()
+	{GET [/api/harvests/farmer/{farmerId}]}: getByFarmer(Long)
+	{POST [/api/harvests]}: addHarvest(Harvest)
+2026-06-16T00:08:31.704+03:00 TRACE 40600 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MarketPriceController:
+	{PUT [/api/market-prices/{id}]}: update(Long,MarketPrice)
+	{POST [/api/market-prices]}: create(MarketPrice)
+	{DELETE [/api/market-prices/{id}]}: delete(Long)
+	{GET [/api/market-prices]}: getAll()
+	{GET [/api/market-prices/county/{county}]}: getByCounty(String)
+2026-06-16T00:08:31.737+03:00 TRACE 40600 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-06-16T00:08:31.749+03:00 DEBUG 40600 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 17 mappings in 'requestMappingHandlerMapping'
+2026-06-16T00:08:31.986+03:00  WARN 40600 --- [api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: 19e8aabe-892c-4873-9342-63b49b4a4295
+Using generated security password: b1c4a8bd-de9f-41df-80d6-1474fc761d32
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-06-15T23:28:17.614+03:00  INFO 30392 --- [kilimo-chain-api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-06-15T23:28:19.225+03:00 DEBUG 30392 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2026-06-15T23:28:19.959+03:00  INFO 30392 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
-2026-06-15T23:28:19.998+03:00  INFO 30392 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 26.997 seconds (process running for 29.006)
-2026-06-15T23:39:19.041+03:00  INFO 30392 --- [kilimo-chain-api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-06-15T23:39:19.093+03:00  INFO 30392 --- [kilimo-chain-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-06-15T23:39:19.144+03:00  INFO 30392 --- [kilimo-chain-api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-06-15T23:39:19.178+03:00  INFO 30392 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-06-15T23:39:19.200+03:00  INFO 30392 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2026-06-15T23:40:11.727+03:00  INFO 28428 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 28428 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
-2026-06-15T23:40:11.730+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
-2026-06-15T23:40:11.732+03:00  INFO 28428 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
-2026-06-15T23:40:13.193+03:00  INFO 28428 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-06-15T23:40:13.359+03:00  INFO 28428 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 146 ms. Found 8 JPA repository interfaces.
-2026-06-15T23:40:14.494+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
-2026-06-15T23:40:14.544+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-06-15T23:40:14.545+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-06-15T23:40:14.733+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-06-15T23:40:14.734+03:00  INFO 28428 --- [kilimo-chain-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2834 ms
-2026-06-15T23:40:15.128+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-06-15T23:40:15.245+03:00  INFO 28428 --- [kilimo-chain-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
-2026-06-15T23:40:15.331+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-06-15T23:40:16.084+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-06-15T23:40:16.200+03:00  INFO 28428 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-06-15T23:40:16.697+03:00  INFO 28428 --- [kilimo-chain-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@aca2fc3
-2026-06-15T23:40:16.700+03:00  INFO 28428 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-06-15T23:40:16.784+03:00  WARN 28428 --- [kilimo-chain-api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-06-15T23:40:16.836+03:00  INFO 28428 --- [kilimo-chain-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-06-16T00:08:32.003+03:00  INFO 40600 --- [api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-16T00:08:32.192+03:00 DEBUG 40600 --- [api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T00:08:32.825+03:00  INFO 40600 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T00:08:32.841+03:00  INFO 40600 --- [api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 12.672 seconds (process running for 14.254)
+2026-06-16T00:08:43.377+03:00  INFO 40600 --- [api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-16T00:08:43.393+03:00  INFO 40600 --- [api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-06-16T00:08:43.401+03:00  INFO 40600 --- [api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T00:08:43.409+03:00  INFO 40600 --- [api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-16T00:08:43.425+03:00  INFO 40600 --- [api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-16T07:11:54.058+03:00  INFO 43648 --- [api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 43648 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T07:11:54.065+03:00 DEBUG 43648 --- [api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T07:11:54.069+03:00  INFO 43648 --- [api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T07:11:56.357+03:00  INFO 43648 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T07:11:56.678+03:00  INFO 43648 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 275 ms. Found 8 JPA repository interfaces.
+2026-06-16T07:11:58.255+03:00  INFO 43648 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T07:11:58.305+03:00  INFO 43648 --- [api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T07:11:58.306+03:00  INFO 43648 --- [api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T07:11:58.619+03:00  INFO 43648 --- [api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T07:11:58.620+03:00  INFO 43648 --- [api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4366 ms
+2026-06-16T07:11:59.105+03:00  INFO 43648 --- [api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T07:11:59.280+03:00  INFO 43648 --- [api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T07:11:59.387+03:00  INFO 43648 --- [api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T07:12:00.395+03:00  INFO 43648 --- [api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T07:12:00.499+03:00  INFO 43648 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T07:12:01.349+03:00  INFO 43648 --- [api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@36f6d25c
+2026-06-16T07:12:01.354+03:00  INFO 43648 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T07:12:01.518+03:00  WARN 43648 --- [api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-16T07:12:01.599+03:00  INFO 43648 --- [api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 17.7
@@ -112,540 +138,282 @@ This generated password is for development use only. Your security configuration
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-06-15T23:40:19.613+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-06-15T23:40:19.808+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table admins (id bigint generated by default as identity, cooperative_name varchar(255) not null, created_at timestamp(6), email varchar(255) not null, name varchar(255) not null, password varchar(255) not null, role varchar(255) not null check (role in ('SUPER_ADMIN','COOPERATIVE_MANAGER')), primary key (id))
-2026-06-15T23:40:19.831+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table admins (id bigint generated by default as identity, cooperative_name varchar(255) not null, created_at timestamp(6), email varchar(255) not null, name varchar(255) not null, password varchar(255) not null, role varchar(255) not null check (role in ('SUPER_ADMIN','COOPERATIVE_MANAGER')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
+2026-06-16T07:12:04.927+03:00  INFO 43648 --- [api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T07:12:05.437+03:00  INFO 43648 --- [api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T07:12:06.790+03:00  WARN 43648 --- [api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-16T07:12:07.046+03:00 TRACE 43648 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.FarmerController:
+	{POST [/api/farmers/register]}: register(Farmer)
+	{GET [/api/farmers/phone/{phoneNumber}]}: getFarmerByPhone(String)
+	{PUT [/api/farmers/{id}]}: updateFarmer(Long,Farmer)
+	{GET [/api/farmers/{id}]}: getFarmerById(Long)
+	{GET [/api/farmers]}: getAllFarmers()
+2026-06-16T07:12:07.070+03:00 TRACE 43648 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.HarvestController:
+	{GET [/api/harvests/search]}: search(String)
+	{POST [/api/harvests]}: addHarvest(Harvest)
+	{GET [/api/harvests/county/{county}]}: getByCounty(String)
+	{GET [/api/harvests]}: getAvailable()
+	{GET [/api/harvests/farmer/{farmerId}]}: getByFarmer(Long)
+2026-06-16T07:12:07.084+03:00 TRACE 43648 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MarketPriceController:
+	{PUT [/api/market-prices/{id}]}: update(Long,MarketPrice)
+	{POST [/api/market-prices]}: create(MarketPrice)
+	{DELETE [/api/market-prices/{id}]}: delete(Long)
+	{GET [/api/market-prices]}: getAll()
+	{GET [/api/market-prices/county/{county}]}: getByCounty(String)
+2026-06-16T07:12:07.107+03:00 TRACE 43648 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-06-16T07:12:07.123+03:00 DEBUG 43648 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 17 mappings in 'requestMappingHandlerMapping'
+2026-06-16T07:12:07.483+03:00  WARN 43648 --- [api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table admins (id bigint generated by default as identity, cooperative_name varchar(255) not null, created_at timestamp(6), email varchar(255) not null, name varchar(255) not null, password varchar(255) not null, role varchar(255) not null check (role in ('SUPER_ADMIN','COOPERATIVE_MANAGER')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.838+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table buyer_requests (id bigint generated by default as identity, quantity_requested numeric(38,2) not null, requested_at timestamp(6), status varchar(255) not null check (status in ('PENDING','PAID','CANCELLED','EXPIRED')), total_amount numeric(38,2) not null, updated_at timestamp(6), buyer_id bigint not null, harvest_id bigint not null, primary key (id))
-2026-06-15T23:40:19.844+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table buyer_requests (id bigint generated by default as identity, quantity_requested numeric(38,2) not null, requested_at timestamp(6), status varchar(255) not null check (status in ('PENDING','PAID','CANCELLED','EXPIRED')), total_amount numeric(38,2) not null, updated_at timestamp(6), buyer_id bigint not null, harvest_id bigint not null, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table buyer_requests (id bigint generated by default as identity, quantity_requested numeric(38,2) not null, requested_at timestamp(6), status varchar(255) not null check (status in ('PENDING','PAID','CANCELLED','EXPIRED')), total_amount numeric(38,2) not null, updated_at timestamp(6), buyer_id bigint not null, harvest_id bigint not null, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.851+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table buyers (id bigint generated by default as identity, company_name varchar(255) not null, county varchar(255) not null, email varchar(255) not null, name varchar(255) not null, password varchar(255) not null, phone_number varchar(255) not null, registered_at timestamp(6), status varchar(255) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED')), primary key (id))
-2026-06-15T23:40:19.854+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table buyers (id bigint generated by default as identity, company_name varchar(255) not null, county varchar(255) not null, email varchar(255) not null, name varchar(255) not null, password varchar(255) not null, phone_number varchar(255) not null, registered_at timestamp(6), status varchar(255) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table buyers (id bigint generated by default as identity, company_name varchar(255) not null, county varchar(255) not null, email varchar(255) not null, name varchar(255) not null, password varchar(255) not null, phone_number varchar(255) not null, registered_at timestamp(6), status varchar(255) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.862+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table farmers (id bigint generated by default as identity, county varchar(255) not null, location varchar(255) not null, name varchar(255) not null, phone_number varchar(255) not null, registered_at timestamp(6), status varchar(255) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED')), primary key (id))
-2026-06-15T23:40:19.864+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table farmers (id bigint generated by default as identity, county varchar(255) not null, location varchar(255) not null, name varchar(255) not null, phone_number varchar(255) not null, registered_at timestamp(6), status varchar(255) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table farmers (id bigint generated by default as identity, county varchar(255) not null, location varchar(255) not null, name varchar(255) not null, phone_number varchar(255) not null, registered_at timestamp(6), status varchar(255) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.870+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table harvests (id bigint generated by default as identity, county varchar(255) not null, crop_name varchar(255) not null, harvest_date date, listed_at timestamp(6), price_per_kg numeric(38,2) not null, quantity_kg numeric(38,2) not null, status varchar(255) not null check (status in ('AVAILABLE','RESERVED','SOLD','EXPIRED')), farmer_id bigint not null, primary key (id))
-2026-06-15T23:40:19.873+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table harvests (id bigint generated by default as identity, county varchar(255) not null, crop_name varchar(255) not null, harvest_date date, listed_at timestamp(6), price_per_kg numeric(38,2) not null, quantity_kg numeric(38,2) not null, status varchar(255) not null check (status in ('AVAILABLE','RESERVED','SOLD','EXPIRED')), farmer_id bigint not null, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table harvests (id bigint generated by default as identity, county varchar(255) not null, crop_name varchar(255) not null, harvest_date date, listed_at timestamp(6), price_per_kg numeric(38,2) not null, quantity_kg numeric(38,2) not null, status varchar(255) not null check (status in ('AVAILABLE','RESERVED','SOLD','EXPIRED')), farmer_id bigint not null, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.876+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table market_prices (id bigint generated by default as identity, county varchar(255) not null, crop_name varchar(255) not null, price_per_kg numeric(38,2) not null, unit varchar(255) not null, updated_at timestamp(6), updated_by bigint, primary key (id))
-2026-06-15T23:40:19.878+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table market_prices (id bigint generated by default as identity, county varchar(255) not null, crop_name varchar(255) not null, price_per_kg numeric(38,2) not null, unit varchar(255) not null, updated_at timestamp(6), updated_by bigint, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table market_prices (id bigint generated by default as identity, county varchar(255) not null, crop_name varchar(255) not null, price_per_kg numeric(38,2) not null, unit varchar(255) not null, updated_at timestamp(6), updated_by bigint, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.883+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table sms_logs (id bigint generated by default as identity, delivery_status varchar(255), direction varchar(255) not null check (direction in ('INBOUND','OUTBOUND')), message_content TEXT not null, phone_number varchar(255) not null, sent_at timestamp(6), status varchar(255) not null check (status in ('SENT','DELIVERED','FAILED')), primary key (id))
-2026-06-15T23:40:19.885+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table sms_logs (id bigint generated by default as identity, delivery_status varchar(255), direction varchar(255) not null check (direction in ('INBOUND','OUTBOUND')), message_content TEXT not null, phone_number varchar(255) not null, sent_at timestamp(6), status varchar(255) not null check (status in ('SENT','DELIVERED','FAILED')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table sms_logs (id bigint generated by default as identity, delivery_status varchar(255), direction varchar(255) not null check (direction in ('INBOUND','OUTBOUND')), message_content TEXT not null, phone_number varchar(255) not null, sent_at timestamp(6), status varchar(255) not null check (status in ('SENT','DELIVERED','FAILED')), primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.892+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : create table transactions (id bigint generated by default as identity, amount numeric(38,2) not null, completed_at timestamp(6), initiated_at timestamp(6), mpesa_reference varchar(255), status varchar(255) not null check (status in ('PENDING','COMPLETED','FAILED','REFUNDED')), buyer_request_id bigint not null, primary key (id))
-2026-06-15T23:40:19.894+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create table transactions (id bigint generated by default as identity, amount numeric(38,2) not null, completed_at timestamp(6), initiated_at timestamp(6), mpesa_reference varchar(255), status varchar(255) not null check (status in ('PENDING','COMPLETED','FAILED','REFUNDED')), buyer_request_id bigint not null, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-
-org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create table transactions (id bigint generated by default as identity, amount numeric(38,2) not null, completed_at timestamp(6), initiated_at timestamp(6), mpesa_reference varchar(255), status varchar(255) not null check (status in ('PENDING','COMPLETED','FAILED','REFUNDED')), buyer_request_id bigint not null, primary key (id))" via JDBC [ERROR: permission denied for schema public
-  Position: 14]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:94) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:576) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:516) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.createTable(AbstractSchemaMigrator.java:316) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:233) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:112) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:388) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:364) ~[spring-orm-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1871) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1820) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:974) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:628) ~[spring-context-6.2.19.jar:6.2.19]
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.15.jar:3.5.15]
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.15.jar:3.5.15]
-	at com.kilimochain.api.ApiApplication.main(ApiApplication.java:10) ~[classes/:na]
-Caused by: org.postgresql.util.PSQLException: ERROR: permission denied for schema public
-  Position: 14
-	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:534) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:437) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:359) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:344) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:320) ~[postgresql-42.7.11.jar:42.7.11]
-	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:315) ~[postgresql-42.7.11.jar:42.7.11]
-	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.3.jar:na]
-	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.3.jar:na]
-	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:80) ~[hibernate-core-6.6.53.Final.jar:6.6.53.Final]
-	... 37 common frames omitted
-
-2026-06-15T23:40:19.897+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists admins drop constraint if exists UK47bvqemyk6vlm0w7crc3opdd4
-2026-06-15T23:40:19.902+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.903+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "admins" does not exist, skipping
-2026-06-15T23:40:19.904+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists admins add constraint UK47bvqemyk6vlm0w7crc3opdd4 unique (email)
-2026-06-15T23:40:19.908+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.909+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "admins" does not exist, skipping
-2026-06-15T23:40:19.910+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists buyers drop constraint if exists UKobmo4k2bx8hrb8vadwx85lo1q
-2026-06-15T23:40:19.913+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.914+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "buyers" does not exist, skipping
-2026-06-15T23:40:19.914+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists buyers add constraint UKobmo4k2bx8hrb8vadwx85lo1q unique (email)
-2026-06-15T23:40:19.916+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.917+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "buyers" does not exist, skipping
-2026-06-15T23:40:19.919+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists farmers drop constraint if exists UK79hdcfsq5hng56semx3ur6pux
-2026-06-15T23:40:19.926+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.927+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "farmers" does not exist, skipping
-2026-06-15T23:40:19.928+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists farmers add constraint UK79hdcfsq5hng56semx3ur6pux unique (phone_number)
-2026-06-15T23:40:19.930+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.931+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "farmers" does not exist, skipping
-2026-06-15T23:40:19.931+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists transactions drop constraint if exists UKmimgoi04ey941tygnfex0avj5
-2026-06-15T23:40:19.933+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.934+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "transactions" does not exist, skipping
-2026-06-15T23:40:19.935+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists transactions add constraint UKmimgoi04ey941tygnfex0avj5 unique (mpesa_reference)
-2026-06-15T23:40:19.938+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.940+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "transactions" does not exist, skipping
-2026-06-15T23:40:19.942+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists buyer_requests add constraint FK26opokv8fae3gbqddfgw03utn foreign key (buyer_id) references buyers
-2026-06-15T23:40:19.944+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.946+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "buyer_requests" does not exist, skipping
-2026-06-15T23:40:19.947+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists buyer_requests add constraint FKsjkseislj1k5prn9gkbgslven foreign key (harvest_id) references harvests
-2026-06-15T23:40:19.952+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.953+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "buyer_requests" does not exist, skipping
-2026-06-15T23:40:19.954+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists harvests add constraint FK7au6mvdcr9bkc0073odfe064b foreign key (farmer_id) references farmers
-2026-06-15T23:40:19.957+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.958+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "harvests" does not exist, skipping
-2026-06-15T23:40:19.959+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists market_prices add constraint FK81or9f5d33jwjp03wpyitfbmp foreign key (updated_by) references admins
-2026-06-15T23:40:19.961+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.962+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "market_prices" does not exist, skipping
-2026-06-15T23:40:19.964+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : alter table if exists transactions add constraint FKhjsakyrxedxho6cmtyqur4ytw foreign key (buyer_request_id) references buyer_requests
-2026-06-15T23:40:19.966+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2026-06-15T23:40:19.967+03:00  WARN 28428 --- [kilimo-chain-api] [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : relation "transactions" does not exist, skipping
-2026-06-15T23:40:19.972+03:00  INFO 28428 --- [kilimo-chain-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-06-15T23:40:20.129+03:00  WARN 28428 --- [kilimo-chain-api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-06-15T23:40:22.248+03:00  WARN 28428 --- [kilimo-chain-api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
-
-Using generated security password: cf5486b2-7bdd-40e4-9bb7-9e120ca66883
+Using generated security password: 8f746fe6-2e21-44b0-8942-8f04c373943e
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2026-06-15T23:40:22.268+03:00  INFO 28428 --- [kilimo-chain-api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-06-15T23:40:22.502+03:00 DEBUG 28428 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CsrfFilter, LogoutFilter, UsernamePasswordAuthenticationFilter, DefaultResourcesFilter, DefaultLoginPageGeneratingFilter, DefaultLogoutPageGeneratingFilter, BasicAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, ExceptionTranslationFilter, AuthorizationFilter
-2026-06-15T23:40:22.684+03:00  INFO 28428 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
-2026-06-15T23:40:22.715+03:00  INFO 28428 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 12.689 seconds (process running for 14.186)
-2026-06-15T23:43:08.165+03:00  INFO 28428 --- [kilimo-chain-api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-06-15T23:43:08.191+03:00  INFO 28428 --- [kilimo-chain-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-06-15T23:43:08.208+03:00  INFO 28428 --- [kilimo-chain-api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-06-15T23:43:08.219+03:00  INFO 28428 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-06-15T23:43:08.245+03:00  INFO 28428 --- [kilimo-chain-api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-16T07:12:07.516+03:00  INFO 43648 --- [api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-16T07:12:07.820+03:00 DEBUG 43648 --- [api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T07:12:08.782+03:00  INFO 43648 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T07:12:08.825+03:00  INFO 43648 --- [api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 16.676 seconds (process running for 19.153)
+2026-06-16T07:20:02.197+03:00  INFO 43648 --- [api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-16T07:20:02.271+03:00  INFO 43648 --- [api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-06-16T07:20:02.317+03:00  INFO 43648 --- [api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T07:20:02.375+03:00  INFO 43648 --- [api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-16T07:20:02.426+03:00  INFO 43648 --- [api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-16T07:21:23.518+03:00  INFO 45500 --- [api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 45500 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T07:21:23.531+03:00 DEBUG 45500 --- [api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T07:21:23.533+03:00  INFO 45500 --- [api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T07:21:26.068+03:00  INFO 45500 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T07:21:26.338+03:00  INFO 45500 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 235 ms. Found 8 JPA repository interfaces.
+2026-06-16T07:21:28.122+03:00  INFO 45500 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T07:21:28.199+03:00  INFO 45500 --- [api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T07:21:28.203+03:00  INFO 45500 --- [api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T07:21:28.437+03:00  INFO 45500 --- [api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T07:21:28.438+03:00  INFO 45500 --- [api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4705 ms
+2026-06-16T07:21:28.603+03:00 DEBUG 45500 --- [api] [main] com.kilimochain.api.security.JwtFilter   : Filter 'jwtFilter' configured for use
+2026-06-16T07:21:28.956+03:00  INFO 45500 --- [api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T07:21:29.105+03:00  INFO 45500 --- [api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T07:21:29.219+03:00  INFO 45500 --- [api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T07:21:30.125+03:00  INFO 45500 --- [api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T07:21:30.215+03:00  INFO 45500 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T07:21:30.814+03:00  INFO 45500 --- [api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6d8b7ea9
+2026-06-16T07:21:30.818+03:00  INFO 45500 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T07:21:30.916+03:00  WARN 45500 --- [api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-16T07:21:30.967+03:00  INFO 45500 --- [api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.7
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-16T07:21:34.133+03:00  INFO 45500 --- [api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T07:21:34.488+03:00  INFO 45500 --- [api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T07:21:35.520+03:00  WARN 45500 --- [api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-16T07:21:35.717+03:00 TRACE 45500 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AuthController:
+	{POST [/api/auth/register]}: register(Buyer)
+	{POST [/api/auth/login]}: login(AuthRequest)
+2026-06-16T07:21:35.745+03:00 TRACE 45500 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.FarmerController:
+	{POST [/api/farmers/register]}: register(Farmer)
+	{GET [/api/farmers/{id}]}: getFarmerById(Long)
+	{GET [/api/farmers]}: getAllFarmers()
+	{GET [/api/farmers/phone/{phoneNumber}]}: getFarmerByPhone(String)
+	{PUT [/api/farmers/{id}]}: updateFarmer(Long,Farmer)
+2026-06-16T07:21:35.766+03:00 TRACE 45500 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.HarvestController:
+	{GET [/api/harvests/search]}: search(String)
+	{POST [/api/harvests]}: addHarvest(Harvest)
+	{GET [/api/harvests]}: getAvailable()
+	{GET [/api/harvests/farmer/{farmerId}]}: getByFarmer(Long)
+	{GET [/api/harvests/county/{county}]}: getByCounty(String)
+2026-06-16T07:21:35.788+03:00 TRACE 45500 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MarketPriceController:
+	{PUT [/api/market-prices/{id}]}: update(Long,MarketPrice)
+	{POST [/api/market-prices]}: create(MarketPrice)
+	{DELETE [/api/market-prices/{id}]}: delete(Long)
+	{GET [/api/market-prices]}: getAll()
+	{GET [/api/market-prices/county/{county}]}: getByCounty(String)
+2026-06-16T07:21:35.816+03:00 TRACE 45500 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-06-16T07:21:35.828+03:00 DEBUG 45500 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 19 mappings in 'requestMappingHandlerMapping'
+2026-06-16T07:21:36.101+03:00  WARN 45500 --- [api] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: a2ae73b1-402b-4dc1-93dc-e7cfccaee6c7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-06-16T07:21:36.122+03:00  INFO 45500 --- [api] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-16T07:21:36.363+03:00 DEBUG 45500 --- [api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T07:21:37.016+03:00  INFO 45500 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T07:21:37.051+03:00  INFO 45500 --- [api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 15.45 seconds (process running for 16.552)
+2026-06-16T07:23:46.986+03:00  INFO 45500 --- [api] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-06-16T07:23:47.023+03:00  INFO 45500 --- [api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-06-16T07:23:47.044+03:00  INFO 45500 --- [api] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T07:23:47.052+03:00  INFO 45500 --- [api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-16T07:23:47.066+03:00  INFO 45500 --- [api] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-06-16T07:24:33.526+03:00  INFO 44756 --- [api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 44756 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T07:24:33.531+03:00 DEBUG 44756 --- [api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T07:24:33.536+03:00  INFO 44756 --- [api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T07:24:36.257+03:00  INFO 44756 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T07:24:36.585+03:00  INFO 44756 --- [api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 289 ms. Found 8 JPA repository interfaces.
+2026-06-16T07:24:38.573+03:00  INFO 44756 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T07:24:38.628+03:00  INFO 44756 --- [api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T07:24:38.632+03:00  INFO 44756 --- [api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T07:24:38.956+03:00  INFO 44756 --- [api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T07:24:38.957+03:00  INFO 44756 --- [api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5257 ms
+2026-06-16T07:24:39.211+03:00 DEBUG 44756 --- [api] [main] com.kilimochain.api.security.JwtFilter   : Filter 'jwtFilter' configured for use
+2026-06-16T07:24:39.720+03:00  INFO 44756 --- [api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T07:24:39.889+03:00  INFO 44756 --- [api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T07:24:39.986+03:00  INFO 44756 --- [api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T07:24:40.824+03:00  INFO 44756 --- [api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T07:24:40.938+03:00  INFO 44756 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T07:24:41.557+03:00  INFO 44756 --- [api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4bfa5eb9
+2026-06-16T07:24:41.561+03:00  INFO 44756 --- [api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T07:24:41.651+03:00  WARN 44756 --- [api] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-16T07:24:41.702+03:00  INFO 44756 --- [api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.7
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-16T07:24:45.274+03:00  INFO 44756 --- [api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T07:24:45.718+03:00  INFO 44756 --- [api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T07:24:46.786+03:00  WARN 44756 --- [api] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-16T07:24:46.989+03:00 TRACE 44756 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AuthController:
+	{POST [/api/auth/register]}: register(Buyer)
+	{POST [/api/auth/login]}: login(AuthRequest)
+2026-06-16T07:24:47.010+03:00 TRACE 44756 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.FarmerController:
+	{POST [/api/farmers/register]}: register(Farmer)
+	{GET [/api/farmers/{id}]}: getFarmerById(Long)
+	{GET [/api/farmers/phone/{phoneNumber}]}: getFarmerByPhone(String)
+	{GET [/api/farmers]}: getAllFarmers()
+	{PUT [/api/farmers/{id}]}: updateFarmer(Long,Farmer)
+2026-06-16T07:24:47.027+03:00 TRACE 44756 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.HarvestController:
+	{GET [/api/harvests/search]}: search(String)
+	{POST [/api/harvests]}: addHarvest(Harvest)
+	{GET [/api/harvests]}: getAvailable()
+	{GET [/api/harvests/county/{county}]}: getByCounty(String)
+	{GET [/api/harvests/farmer/{farmerId}]}: getByFarmer(Long)
+2026-06-16T07:24:47.043+03:00 TRACE 44756 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MarketPriceController:
+	{PUT [/api/market-prices/{id}]}: update(Long,MarketPrice)
+	{POST [/api/market-prices]}: create(MarketPrice)
+	{DELETE [/api/market-prices/{id}]}: delete(Long)
+	{GET [/api/market-prices]}: getAll()
+	{GET [/api/market-prices/county/{county}]}: getByCounty(String)
+2026-06-16T07:24:47.066+03:00 TRACE 44756 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-06-16T07:24:47.075+03:00 DEBUG 44756 --- [api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 19 mappings in 'requestMappingHandlerMapping'
+2026-06-16T07:24:47.439+03:00 DEBUG 44756 --- [api] [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2026-06-16T07:24:47.703+03:00 DEBUG 44756 --- [api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T07:24:48.474+03:00  INFO 44756 --- [api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T07:24:48.501+03:00  INFO 44756 --- [api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 16.707 seconds (process running for 18.174)
+2026-06-16T08:07:01.585+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 47900 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T08:07:01.589+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T08:07:01.593+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T08:07:03.093+03:00  INFO 47900 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T08:07:03.247+03:00  INFO 47900 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 137 ms. Found 8 JPA repository interfaces.
+2026-06-16T08:07:04.688+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T08:07:04.718+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T08:07:04.720+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T08:07:04.898+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T08:07:04.899+03:00  INFO 47900 --- [kilimo-chain-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3167 ms
+2026-06-16T08:07:05.003+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] com.kilimochain.api.security.JwtFilter   : Filter 'jwtFilter' configured for use
+2026-06-16T08:07:05.233+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T08:07:05.330+03:00  INFO 47900 --- [kilimo-chain-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T08:07:05.399+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T08:07:06.021+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T08:07:06.083+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T08:07:06.579+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@d49e8c6
+2026-06-16T08:07:06.582+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T08:07:06.743+03:00  INFO 47900 --- [kilimo-chain-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.7
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-16T08:07:08.987+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T08:07:09.159+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : 
+    alter table if exists harvests 
+       add column category varchar(255) not null
+2026-06-16T08:07:09.181+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : 
+    alter table if exists harvests 
+       add column price_per_unit numeric(38,2) not null
+2026-06-16T08:07:09.184+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : 
+    alter table if exists harvests 
+       add column quantity numeric(38,2) not null
+2026-06-16T08:07:09.188+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] org.hibernate.SQL                        : 
+    alter table if exists harvests 
+       add column unit varchar(255) not null
+2026-06-16T08:07:09.440+03:00  INFO 47900 --- [kilimo-chain-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T08:07:10.818+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AdminController:
+	{POST [/api/admin/register]}: register(Admin)
+	{GET [/api/admin]}: getAll()
+	{GET [/api/admin/{id}]}: getById(Long)
+	{POST [/api/admin/login]}: login(AuthRequest)
+2026-06-16T08:07:10.831+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AuthController:
+	{POST [/api/auth/register]}: register(Buyer)
+	{POST [/api/auth/login]}: login(AuthRequest)
+2026-06-16T08:07:10.842+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.BuyerRequestController:
+	{PUT [/api/buyer-requests/{id}/cancel]}: cancel(Long)
+	{POST [/api/buyer-requests]}: create(BuyerRequest)
+	{GET [/api/buyer-requests/{id}]}: getById(Long)
+	{GET [/api/buyer-requests/status/{status}]}: getByStatus(RequestStatus)
+	{GET [/api/buyer-requests/harvest/{harvestId}]}: getByHarvest(Long)
+	{GET [/api/buyer-requests/buyer/{buyerId}]}: getByBuyer(Long)
+	{PUT [/api/buyer-requests/{id}/paid]}: markPaid(Long)
+2026-06-16T08:07:10.848+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.FarmerController:
+	{POST [/api/farmers/register]}: register(Farmer)
+	{GET [/api/farmers/{id}]}: getFarmerById(Long)
+	{GET [/api/farmers/phone/{phoneNumber}]}: getFarmerByPhone(String)
+	{GET [/api/farmers]}: getAllFarmers()
+	{PUT [/api/farmers/{id}]}: updateFarmer(Long,Farmer)
+2026-06-16T08:07:10.858+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.HarvestController:
+	{GET [/api/harvests/search]}: search(String)
+	{GET [/api/harvests/farmer/{farmerId}]}: getByFarmer(Long)
+	{GET [/api/harvests]}: getAvailable()
+	{GET [/api/harvests/county/{county}]}: getByCounty(String)
+	{POST [/api/harvests]}: addHarvest(Harvest)
+2026-06-16T08:07:10.865+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MarketPriceController:
+	{PUT [/api/market-prices/{id}]}: update(Long,MarketPrice)
+	{POST [/api/market-prices]}: create(MarketPrice)
+	{DELETE [/api/market-prices/{id}]}: delete(Long)
+	{GET [/api/market-prices]}: getAll()
+	{GET [/api/market-prices/county/{county}]}: getByCounty(String)
+2026-06-16T08:07:10.869+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MpesaController:
+	{POST [/api/mpesa/callback]}: callback(Map)
+	{POST [/api/mpesa/stk-push]}: stkPush(Long,String)
+2026-06-16T08:07:10.873+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.SmsController:
+	{POST [/api/sms/inbound]}: inbound(String,String,String)
+2026-06-16T08:07:10.893+03:00 TRACE 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-06-16T08:07:10.900+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 33 mappings in 'requestMappingHandlerMapping'
+2026-06-16T08:07:11.084+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2026-06-16T08:07:11.262+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T08:07:11.717+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T08:07:11.732+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 11.294 seconds (process running for 12.388)

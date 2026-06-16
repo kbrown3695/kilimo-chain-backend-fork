@@ -27,10 +27,16 @@ public class Harvest {
     private String cropName;
 
     @Column(nullable = false)
-    private BigDecimal quantityKg;
+    private String category;
 
     @Column(nullable = false)
-    private BigDecimal pricePerKg;
+    private BigDecimal quantity;
+
+    @Column(nullable = false)
+    private String unit;
+
+    @Column(nullable = false)
+    private BigDecimal pricePerUnit;
 
     @Column(nullable = false)
     private String county;
@@ -45,6 +51,6 @@ public class Harvest {
     private LocalDateTime listedAt = LocalDateTime.now();
 
     public enum HarvestStatus {
-        AVAILABLE, RESERVED, SOLD, EXPIRED
+        AVAILABLE, REQUESTED, RESERVED, SOLD, EXPIRED
     }
 }
