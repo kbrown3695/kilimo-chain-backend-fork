@@ -1,6 +1,7 @@
 package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.Buyer;
+import com.kilimochain.api.entity.Buyer.BuyerStatus;
 import com.kilimochain.api.repository.BuyerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,5 +38,13 @@ public class BuyerService {
 
     public List<Buyer> getAllBuyers() {
         return buyerRepository.findAll();
+    }
+
+    public Buyer updateStatus(Long id, BuyerStatus status) {
+        return buyerRepository.findById(id).map(buyer -> {
+            buyer.setStatus(status);
+            log.info("Admin updated buyer ID: {} status to: {}", id, status);
+            return buyerRepository.save(buyer);
+        }).orElseThrow(() -> new RuntimeException("Buyer not found with id: " + id));
     }
 }

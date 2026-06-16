@@ -1,11 +1,17 @@
-// ── controller/AdminController.java ──────────────────────────────
 package com.kilimochain.api.controller;
 
 import com.kilimochain.api.dto.AuthRequest;
 import com.kilimochain.api.dto.AuthResponse;
 import com.kilimochain.api.entity.Admin;
+import com.kilimochain.api.entity.Buyer.BuyerStatus;
+import com.kilimochain.api.entity.Farmer.FarmerStatus;
+import com.kilimochain.api.entity.SmsLog;
+import com.kilimochain.api.entity.SmsLog.SmsDirection;
+import com.kilimochain.api.repository.SmsLogRepository;
 import com.kilimochain.api.security.JwtUtil;
 import com.kilimochain.api.service.AdminService;
+import com.kilimochain.api.service.BuyerService;
+import com.kilimochain.api.service.FarmerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -21,10 +27,14 @@ import java.util.List;
 public class AdminController {
 
     private final AdminService adminService;
+    private final FarmerService farmerService;
+    private final BuyerService buyerService;
+    private final SmsLogRepository smsLogRepository;
     private final JwtUtil jwtUtil;
     private final PasswordEncoder passwordEncoder;
 
-    // Public: Admin login
+    // ── Auth (public) ─────────────────────────────────────────────
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest request) {
         log.info("POST /api/admin/login - email: {}", request.getEmail());
@@ -38,26 +48,63 @@ public class AdminController {
                 .orElse(ResponseEntity.status(401).build());
     }
 
-    // Public: seed first admin (remove in production)
     @PostMapping("/register")
     public ResponseEntity<Admin> register(@RequestBody Admin admin) {
         log.info("POST /api/admin/register - email: {}", admin.getEmail());
         return ResponseEntity.ok(adminService.createAdmin(admin));
     }
 
-    // Protected: list all admins
+    // ── Admin management ──────────────────────────────────────────
+
     @GetMapping
     public ResponseEntity<List<Admin>> getAll() {
-        log.info("GET /api/admin");
         return ResponseEntity.ok(adminService.getAllAdmins());
     }
 
-    // Protected: get admin by id
     @GetMapping("/{id}")
     public ResponseEntity<Admin> getById(@PathVariable Long id) {
-        log.info("GET /api/admin/{}", id);
         return adminService.getById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    // ── Farmer status management ──────────────────────────────────
+
+    @PutMapping("/farmers/{id}/status")
+    public ResponseEntity<?> updateFarmerStatus(
+            @PathVariable Long id,
+            @RequestParam FarmerStatus status) {
+        log.info("PUT /api/admin/farmers/{}/status -> {}", id, status);
+        return ResponseEntity.ok(farmerService.updateStatus(id, status));
+    }
+
+    // ── Buyer status management ───────────────────────────────────
+
+    @PutMapping("/buyers/{id}/status")
+    public ResponseEntity<?> updateBuyerStatus(
+            @PathVariable Long id,
+            @RequestParam BuyerStatus status) {
+        log.info("PUT /api/admin/buyers/{}/status -> {}", id, status);
+        return ResponseEntity.ok(buyerService.updateStatus(id, status));
+    }
+
+    // ── SMS log viewer ────────────────────────────────────────────
+
+    @GetMapping("/sms-logs")
+    public ResponseEntity<List<SmsLog>> getSmsLogs(
+            @RequestParam(required = false) String phone,
+            @RequestParam(required = false) SmsDirection direction) {
+        log.info("GET /api/admin/sms-logs phone={} direction={}", phone, direction);
+
+        if (phone != null && direction != null) {
+            return ResponseEntity.ok(smsLogRepository.findByPhoneNumberAndDirection(phone, direction));
+        }
+        if (phone != null) {
+            return ResponseEntity.ok(smsLogRepository.findByPhoneNumber(phone));
+        }
+        if (direction != null) {
+            return ResponseEntity.ok(smsLogRepository.findByDirection(direction));
+        }
+        return ResponseEntity.ok(smsLogRepository.findAll());
     }
 }

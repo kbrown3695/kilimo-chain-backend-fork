@@ -1,4 +1,3 @@
-// ── payment/MpesaService.java ─────────────────────────────────────
 package com.kilimochain.api.payment;
 
 import com.kilimochain.api.entity.BuyerRequest;
@@ -6,6 +5,7 @@ import com.kilimochain.api.entity.Transaction;
 import com.kilimochain.api.entity.Transaction.TransactionStatus;
 import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.TransactionRepository;
+import com.kilimochain.api.service.AfricasTalkingService;
 import com.kilimochain.api.service.BuyerRequestService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,8 +20,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +31,7 @@ public class MpesaService {
     private final TransactionRepository transactionRepository;
     private final BuyerRequestRepository buyerRequestRepository;
     private final BuyerRequestService buyerRequestService;
+    private final AfricasTalkingService africasTalkingService;
     private final RestTemplate restTemplate;
 
     @Value("${daraja.consumer-key}")
@@ -54,7 +55,6 @@ public class MpesaService {
     @Value("${daraja.stk-url}")
     private String stkUrl;
 
-    // ── Get OAuth token ───────────────────────────────────────────
     public String getAccessToken() {
         String credentials = Base64.getEncoder()
                 .encodeToString((consumerKey + ":" + consumerSecret).getBytes());
@@ -71,7 +71,6 @@ public class MpesaService {
         return token;
     }
 
-    // ── Initiate STK Push ─────────────────────────────────────────
     @Transactional
     public Map<String, Object> initiateStk(Long buyerRequestId, String phoneNumber) {
         BuyerRequest request = buyerRequestRepository.findById(buyerRequestId)
@@ -105,72 +104,91 @@ public class MpesaService {
         ResponseEntity<Map> response = restTemplate.exchange(
                 stkUrl, HttpMethod.POST, entity, Map.class);
 
-        // Save pending transaction
+        // Store CheckoutRequestID so we can match the callback later
+        String checkoutRequestId = (String) response.getBody().get("CheckoutRequestID");
+
         Transaction tx = new Transaction();
         tx.setBuyerRequest(request);
         tx.setAmount(request.getTotalAmount());
         tx.setStatus(TransactionStatus.PENDING);
+        tx.setMpesaReference(checkoutRequestId);
         transactionRepository.save(tx);
 
-        log.info("STK Push initiated for buyerRequest: {} phone: {}", buyerRequestId, phoneNumber);
+        log.info("STK Push initiated for buyerRequest: {} phone: {} checkoutId: {}",
+                buyerRequestId, phoneNumber, checkoutRequestId);
         return response.getBody();
     }
 
-    // ── Process M-Pesa callback ───────────────────────────────────
     @Transactional
     public void processCallback(Map<String, Object> payload) {
         try {
-            Map<String, Object> body = (Map<String, Object>) ((Map<String, Object>) payload.get("Body"))
-                    .get("stkCallback");
+            Map<String, Object> stkCallback = (Map<String, Object>)
+                    ((Map<String, Object>) payload.get("Body")).get("stkCallback");
 
-            int resultCode = (int) body.get("ResultCode");
-            String checkoutRequestId = (String) body.get("CheckoutRequestID");
+            int resultCode = (int) stkCallback.get("ResultCode");
+            String checkoutRequestId = (String) stkCallback.get("CheckoutRequestID");
 
-            if (resultCode == 0) {
-                // Payment successful
-                Map<String, Object> metadata = (Map<String, Object>) body.get("CallbackMetadata");
-                java.util.List<Map<String, Object>> items = (java.util.List<Map<String, Object>>) metadata.get("Item");
-
-                String mpesaRef = null;
-                BigDecimal amount = null;
-
-                for (Map<String, Object> item : items) {
-                    String name = (String) item.get("Name");
-                    if ("MpesaReceiptNumber".equals(name)) {
-                        mpesaRef = (String) item.get("Value");
-                    }
-                    if ("Amount".equals(name)) {
-                        amount = new BigDecimal(item.get("Value").toString());
-                    }
-                }
-
-                // Update transaction
-                Optional<Transaction> txOpt = transactionRepository
-                        .findByMpesaReference(checkoutRequestId);
-
-                if (txOpt.isEmpty()) {
-                    // Find pending transaction and update
-                    var pending = transactionRepository
-                            .findByStatus(TransactionStatus.PENDING)
-                            .stream().findFirst();
-
-                    if (pending.isPresent()) {
-                        Transaction tx = pending.get();
-                        tx.setMpesaReference(mpesaRef);
-                        tx.setStatus(TransactionStatus.COMPLETED);
-                        tx.setCompletedAt(LocalDateTime.now());
-                        transactionRepository.save(tx);
-
-                        // Mark buyer request as PAID and harvest as SOLD
-                        buyerRequestService.markAsPaid(tx.getBuyerRequest().getId());
-                        log.info("M-Pesa payment completed. Ref: {}", mpesaRef);
-                    }
-                }
-            } else {
-                log.warn("M-Pesa STK Push failed. ResultCode: {}", resultCode);
+            if (resultCode != 0) {
+                log.warn("M-Pesa STK failed. ResultCode: {} CheckoutId: {}", resultCode, checkoutRequestId);
+                return;
             }
+
+            // Idempotency: find transaction by the CheckoutRequestID we stored
+            Transaction tx = transactionRepository.findByMpesaReference(checkoutRequestId)
+                    .orElseThrow(() -> new RuntimeException(
+                            "No pending transaction found for checkoutId: " + checkoutRequestId));
+
+            if (tx.getStatus() == TransactionStatus.COMPLETED) {
+                log.info("Duplicate callback ignored for checkoutId: {}", checkoutRequestId);
+                return;
+            }
+
+            // Extract receipt number and amount from callback metadata
+            Map<String, Object> metadata = (Map<String, Object>) stkCallback.get("CallbackMetadata");
+            List<Map<String, Object>> items = (List<Map<String, Object>>) metadata.get("Item");
+
+            String mpesaRef = null;
+            BigDecimal amount = null;
+            for (Map<String, Object> item : items) {
+                String name = (String) item.get("Name");
+                if ("MpesaReceiptNumber".equals(name)) mpesaRef = (String) item.get("Value");
+                if ("Amount".equals(name)) amount = new BigDecimal(item.get("Value").toString());
+            }
+
+            // Update transaction with real receipt number
+            tx.setMpesaReference(mpesaRef);
+            tx.setStatus(TransactionStatus.COMPLETED);
+            tx.setCompletedAt(LocalDateTime.now());
+            transactionRepository.save(tx);
+
+            // Mark buyer request PAID and harvest SOLD
+            buyerRequestService.markAsPaid(tx.getBuyerRequest().getId());
+
+            // Notify farmer via SMS (AC05)
+            notifyFarmer(tx, mpesaRef, amount);
+
+            log.info("M-Pesa payment completed. Ref: {}", mpesaRef);
         } catch (Exception e) {
-            log.error("Error processing M-Pesa callback: {}", e.getMessage());
+            log.error("Error processing M-Pesa callback: {}", e.getMessage(), e);
+        }
+    }
+
+    private void notifyFarmer(Transaction tx, String mpesaRef, BigDecimal amount) {
+        try {
+            BuyerRequest req = tx.getBuyerRequest();
+            String farmerPhone = req.getHarvest().getFarmer().getPhoneNumber();
+            String buyerName = req.getBuyer().getName();
+            String buyerPhone = req.getBuyer().getPhoneNumber();
+            String amountStr = (amount != null ? amount : tx.getAmount()).toPlainString();
+
+            String sms = String.format(
+                    "Payment received! KES %s from %s (%s). MPesa Ref: %s. KilimoChain",
+                    amountStr, buyerName, buyerPhone, mpesaRef);
+
+            africasTalkingService.sendSms(farmerPhone, sms);
+            log.info("Payment notification sent to farmer: {}", farmerPhone);
+        } catch (Exception e) {
+            log.error("Failed to notify farmer after payment: {}", e.getMessage());
         }
     }
 }

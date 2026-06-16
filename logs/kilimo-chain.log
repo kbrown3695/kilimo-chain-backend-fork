@@ -417,3 +417,98 @@ This generated password is for development use only. Your security configuration
 2026-06-16T08:07:11.262+03:00 DEBUG 47900 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
 2026-06-16T08:07:11.717+03:00  INFO 47900 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
 2026-06-16T08:07:11.732+03:00  INFO 47900 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 11.294 seconds (process running for 12.388)
+2026-06-16T10:57:14.940+03:00  INFO 55804 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Starting ApiApplication using Java 25.0.3 with PID 55804 (D:\kilimo-chain-backend\target\classes started by dell in D:\kilimo-chain-backend)
+2026-06-16T10:57:14.947+03:00 DEBUG 55804 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Running with Spring Boot v3.5.15, Spring v6.2.19
+2026-06-16T10:57:14.953+03:00  INFO 55804 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T10:57:17.775+03:00  INFO 55804 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-16T10:57:18.056+03:00  INFO 55804 --- [kilimo-chain-api] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 218 ms. Found 8 JPA repository interfaces.
+2026-06-16T10:57:19.446+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 5000 (http)
+2026-06-16T10:57:19.489+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T10:57:19.490+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-06-16T10:57:19.705+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T10:57:19.706+03:00  INFO 55804 --- [kilimo-chain-api] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4561 ms
+2026-06-16T10:57:19.842+03:00 DEBUG 55804 --- [kilimo-chain-api] [main] com.kilimochain.api.security.JwtFilter   : Filter 'jwtFilter' configured for use
+2026-06-16T10:57:20.236+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-16T10:57:20.422+03:00  INFO 55804 --- [kilimo-chain-api] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-06-16T10:57:20.550+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-16T10:57:21.757+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-16T10:57:21.864+03:00  INFO 55804 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-16T10:57:23.055+03:00  INFO 55804 --- [kilimo-chain-api] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4f8659d0
+2026-06-16T10:57:23.063+03:00  INFO 55804 --- [kilimo-chain-api] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-16T10:57:23.377+03:00  INFO 55804 --- [kilimo-chain-api] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.7
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-16T10:57:29.788+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-16T10:57:30.566+03:00  INFO 55804 --- [kilimo-chain-api] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-16T10:57:32.386+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-16T10:57:37.686+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AdminController:
+	{POST [/api/admin/register]}: register(Admin)
+	{GET [/api/admin]}: getAll()
+	{GET [/api/admin/{id}]}: getById(Long)
+	{PUT [/api/admin/buyers/{id}/status]}: updateBuyerStatus(Long,BuyerStatus)
+	{PUT [/api/admin/farmers/{id}/status]}: updateFarmerStatus(Long,FarmerStatus)
+	{POST [/api/admin/login]}: login(AuthRequest)
+	{GET [/api/admin/sms-logs]}: getSmsLogs(String,SmsDirection)
+2026-06-16T10:57:37.724+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AnalyticsController:
+	{GET [/api/admin/analytics/harvests-by-county]}: harvestsByCounty()
+	{GET [/api/admin/analytics/available-crops]}: availableCrops()
+	{GET [/api/admin/analytics/farmers-by-county]}: farmersByCounty()
+	{GET [/api/admin/analytics/summary]}: summary()
+	{GET [/api/admin/analytics/crop-demand]}: cropDemand()
+2026-06-16T10:57:37.734+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.AuthController:
+	{POST [/api/auth/register]}: register(Buyer)
+	{POST [/api/auth/login]}: login(AuthRequest)
+2026-06-16T10:57:37.743+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.BuyerRequestController:
+	{PUT [/api/buyer-requests/{id}/cancel]}: cancel(Long)
+	{POST [/api/buyer-requests]}: create(BuyerRequest)
+	{GET [/api/buyer-requests/{id}]}: getById(Long)
+	{GET [/api/buyer-requests/harvest/{harvestId}]}: getByHarvest(Long)
+	{GET [/api/buyer-requests/status/{status}]}: getByStatus(RequestStatus)
+	{PUT [/api/buyer-requests/{id}/paid]}: markPaid(Long)
+	{GET [/api/buyer-requests/buyer/{buyerId}]}: getByBuyer(Long)
+2026-06-16T10:57:37.762+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.FarmerController:
+	{POST [/api/farmers/register]}: register(Farmer)
+	{GET [/api/farmers/{id}]}: getFarmerById(Long)
+	{GET [/api/farmers/phone/{phoneNumber}]}: getFarmerByPhone(String)
+	{GET [/api/farmers]}: getAllFarmers()
+	{PUT [/api/farmers/{id}]}: updateFarmer(Long,Farmer)
+2026-06-16T10:57:37.775+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.HarvestController:
+	{GET [/api/harvests/search]}: search(String)
+	{GET [/api/harvests/county/{county}]}: getByCounty(String)
+	{GET [/api/harvests/farmer/{farmerId}]}: getByFarmer(Long)
+	{GET [/api/harvests]}: getAvailable()
+	{POST [/api/harvests]}: addHarvest(Harvest)
+2026-06-16T10:57:37.792+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MarketPriceController:
+	{PUT [/api/market-prices/{id}]}: update(Long,MarketPrice)
+	{POST [/api/market-prices]}: create(MarketPrice)
+	{DELETE [/api/market-prices/{id}]}: delete(Long)
+	{GET [/api/market-prices]}: getAll()
+	{GET [/api/market-prices/county/{county}]}: getByCounty(String)
+2026-06-16T10:57:37.813+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.MpesaController:
+	{POST [/api/mpesa/callback]}: callback(Map)
+	{POST [/api/mpesa/stk-push]}: stkPush(Long,String)
+2026-06-16T10:57:37.823+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.k.a.c.SmsController:
+	{POST [/api/sms/inbound]}: inbound(String,String,String)
+2026-06-16T10:57:37.848+03:00 TRACE 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2026-06-16T10:57:37.863+03:00 DEBUG 55804 --- [kilimo-chain-api] [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 41 mappings in 'requestMappingHandlerMapping'
+2026-06-16T10:57:38.286+03:00 DEBUG 55804 --- [kilimo-chain-api] [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2026-06-16T10:57:38.784+03:00 DEBUG 55804 --- [kilimo-chain-api] [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, LogoutFilter, JwtFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-16T10:57:39.587+03:00  INFO 55804 --- [kilimo-chain-api] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 5000 (http) with context path '/'
+2026-06-16T10:57:39.629+03:00  INFO 55804 --- [kilimo-chain-api] [main] com.kilimochain.api.ApiApplication       : Started ApiApplication in 25.853 seconds (process running for 27.026)

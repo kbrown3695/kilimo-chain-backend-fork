@@ -4,6 +4,7 @@ import com.kilimochain.api.security.JwtFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -23,19 +24,40 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
+
+                        // ── Fully public ──────────────────────────────
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/sms/**").permitAll()
                         .requestMatchers("/api/mpesa/callback").permitAll()
-                        .requestMatchers("/api/market-prices/**").permitAll()
-                        .requestMatchers("/api/harvests/**").permitAll()
-                        .requestMatchers("/api/farmers/**").permitAll()
-                        // Admin only
+                        .requestMatchers("/api/admin/login").permitAll()
+                        .requestMatchers("/api/admin/register").permitAll()
+
+                        // ── Public reads only ─────────────────────────
+                        .requestMatchers(HttpMethod.GET, "/api/market-prices/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/harvests/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/farmers/**").permitAll()
+
+                        // ── Cooperative managers + super admins ───────
+                        .requestMatchers("/api/admin/analytics/**")
+                                .hasAnyRole("SUPER_ADMIN", "COOPERATIVE_MANAGER")
+                        .requestMatchers("/api/admin/sms-logs/**")
+                                .hasAnyRole("SUPER_ADMIN", "COOPERATIVE_MANAGER")
+                        .requestMatchers(HttpMethod.POST, "/api/market-prices/**")
+                                .hasAnyRole("SUPER_ADMIN", "COOPERATIVE_MANAGER")
+                        .requestMatchers(HttpMethod.PUT, "/api/market-prices/**")
+                                .hasAnyRole("SUPER_ADMIN", "COOPERATIVE_MANAGER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/market-prices/**")
+                                .hasAnyRole("SUPER_ADMIN", "COOPERATIVE_MANAGER")
+
+                        // ── Super admin only ──────────────────────────
                         .requestMatchers("/api/admin/**").hasRole("SUPER_ADMIN")
-                        // Buyer authenticated
+
+                        // ── Any other request needs a valid JWT ───────
                         .anyRequest().authenticated())
+
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

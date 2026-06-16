@@ -10,6 +10,7 @@ import com.kilimochain.api.repository.SmsLogRepository;
 import com.kilimochain.api.service.FarmerService;
 import com.kilimochain.api.service.HarvestService;
 import com.kilimochain.api.service.MarketPriceService;
+import com.kilimochain.api.service.SmsRateLimiter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -29,12 +30,8 @@ public class SmsController {
     private final HarvestService harvestService;
     private final MarketPriceService marketPriceService;
     private final SmsLogRepository smsLogRepository;
+    private final SmsRateLimiter smsRateLimiter;
 
-    /**
-     * Africa's Talking inbound SMS webhook
-     * POST /api/sms/inbound
-     * Params: from, to, text, date
-     */
     @PostMapping("/inbound")
     public ResponseEntity<String> inbound(
             @RequestParam String from,
@@ -46,12 +43,17 @@ public class SmsController {
 
         log.info("Inbound SMS from: {} | message: {}", phone, message);
 
-        // Log inbound SMS
+        // NFR08: rate limit to 10 messages/minute per phone
+        if (!smsRateLimiter.isAllowed(phone)) {
+            String reply = "Too many requests. Please wait a minute before sending again.";
+            saveSmsLog(phone, reply, SmsDirection.OUTBOUND, SmsStatus.SENT);
+            return ResponseEntity.ok(reply);
+        }
+
         saveSmsLog(phone, text, SmsDirection.INBOUND, SmsStatus.DELIVERED);
 
         String reply = handleKeyword(phone, message);
 
-        // Log outbound reply
         saveSmsLog(phone, reply, SmsDirection.OUTBOUND, SmsStatus.SENT);
 
         log.info("Outbound reply to {}: {}", phone, reply);
@@ -59,44 +61,29 @@ public class SmsController {
     }
 
     private String handleKeyword(String phone, String message) {
-
-        // ── HELLO ─────────────────────────────────────────────────
         if (message.equals("HELLO")) {
             return "Welcome to KilimoChain! Send: REGISTER, ADD STOCK, MARKET PRICES, VIEW BUYER REQUESTS";
         }
-
-        // ── REGISTER ──────────────────────────────────────────────
-        // Format: REGISTER#Name#County#Location
         if (message.startsWith("REGISTER")) {
             return handleRegister(phone, message);
         }
-
-        // ── ADD STOCK ─────────────────────────────────────────────
-        // Format: ADD STOCK#CropName#Quantity#Unit#PricePerUnit#County
         if (message.startsWith("ADD STOCK")) {
             return handleAddStock(phone, message);
         }
-
-        // ── MARKET PRICES ─────────────────────────────────────────
         if (message.startsWith("MARKET PRICES")) {
             return handleMarketPrices(message);
         }
-
-        // ── VIEW BUYER REQUESTS ───────────────────────────────────
         if (message.startsWith("VIEW BUYER REQUESTS")) {
             return handleViewRequests(phone);
         }
-
         return "Unknown command. Send HELLO for available commands.";
     }
 
     private String handleRegister(String phone, String message) {
-        // Already registered?
         if (farmerService.getFarmerByPhone(phone).isPresent()) {
             return "You are already registered on KilimoChain. Send HELLO for commands.";
         }
 
-        // Parse: REGISTER#Name#County#Location
         String[] parts = message.split("#");
         if (parts.length < 4) {
             return "Format: REGISTER#YourName#County#Location  e.g. REGISTER#John Mwangi#Nakuru#Rongai";
@@ -124,7 +111,6 @@ public class SmsController {
             return "You are not registered. Send REGISTER#Name#County#Location first.";
         }
 
-        // Parse: ADD STOCK#CropName#Quantity#Unit#PricePerUnit#County
         String[] parts = message.split("#");
         if (parts.length < 6) {
             return "Format: ADD STOCK#Crop#Qty#Unit#PricePerKg#County e.g. ADD STOCK#Maize#100#KG#50#Nakuru";
@@ -151,7 +137,6 @@ public class SmsController {
     }
 
     private String handleMarketPrices(String message) {
-        // Optional county filter: MARKET PRICES#Nakuru
         String[] parts = message.split("#");
         List<MarketPrice> prices;
 
@@ -194,11 +179,11 @@ public class SmsController {
     }
 
     private void saveSmsLog(String phone, String content, SmsDirection direction, SmsStatus status) {
-        SmsLog log = new SmsLog();
-        log.setPhoneNumber(phone);
-        log.setMessageContent(content);
-        log.setDirection(direction);
-        log.setStatus(status);
-        smsLogRepository.save(log);
+        SmsLog smsLog = new SmsLog();
+        smsLog.setPhoneNumber(phone);
+        smsLog.setMessageContent(content);
+        smsLog.setDirection(direction);
+        smsLog.setStatus(status);
+        smsLogRepository.save(smsLog);
     }
 }

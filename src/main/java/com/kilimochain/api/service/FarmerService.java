@@ -1,6 +1,7 @@
 package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.Farmer;
+import com.kilimochain.api.entity.Farmer.FarmerStatus;
 import com.kilimochain.api.repository.FarmerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -43,6 +44,14 @@ public class FarmerService {
             farmer.setLocation(updated.getLocation());
             farmer.setStatus(updated.getStatus());
             log.info("Updated farmer ID: {}", id);
+            return farmerRepository.save(farmer);
+        }).orElseThrow(() -> new RuntimeException("Farmer not found with id: " + id));
+    }
+
+    public Farmer updateStatus(Long id, FarmerStatus status) {
+        return farmerRepository.findById(id).map(farmer -> {
+            farmer.setStatus(status);
+            log.info("Admin updated farmer ID: {} status to: {}", id, status);
             return farmerRepository.save(farmer);
         }).orElseThrow(() -> new RuntimeException("Farmer not found with id: " + id));
     }
