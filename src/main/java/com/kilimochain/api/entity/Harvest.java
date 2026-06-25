@@ -39,6 +39,12 @@ public class Harvest {
     private BigDecimal pricePerUnit;
 
     @Column(nullable = false)
+    private BigDecimal pricePerKg;
+
+    @Column(nullable = false)
+    private BigDecimal quantityKg;
+
+    @Column(nullable = false)
     private String county;
 
     private LocalDate harvestDate;

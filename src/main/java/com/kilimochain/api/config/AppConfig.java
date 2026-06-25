@@ -22,12 +22,18 @@ public class AppConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
+                String[] origins = {
+                    "http://localhost:5173",
+                    "http://localhost:5174"
+                };
                 registry.addMapping("/api/**")
-                        .allowedOrigins(
-                                "http://localhost:3000", // Buyer dashboard dev
-                                "http://localhost:3001" // Admin dashboard dev
-                )
+                        .allowedOrigins(origins)
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                        .allowedHeaders("*")
+                        .allowCredentials(true);
+                registry.addMapping("/ussd/**")
+                        .allowedOrigins(origins)
+                        .allowedMethods("POST", "OPTIONS")
                         .allowedHeaders("*")
                         .allowCredentials(true);
             }

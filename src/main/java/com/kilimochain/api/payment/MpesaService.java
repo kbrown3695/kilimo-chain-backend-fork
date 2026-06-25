@@ -5,7 +5,7 @@ import com.kilimochain.api.entity.Transaction;
 import com.kilimochain.api.entity.Transaction.TransactionStatus;
 import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.TransactionRepository;
-import com.kilimochain.api.service.AfricasTalkingService;
+import com.kilimochain.api.service.TiaraNotificationService;
 import com.kilimochain.api.service.BuyerRequestService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,7 +31,7 @@ public class MpesaService {
     private final TransactionRepository transactionRepository;
     private final BuyerRequestRepository buyerRequestRepository;
     private final BuyerRequestService buyerRequestService;
-    private final AfricasTalkingService africasTalkingService;
+    private final TiaraNotificationService tiaraNotificationService;
     private final RestTemplate restTemplate;
 
     @Value("${daraja.consumer-key}")
@@ -185,7 +185,7 @@ public class MpesaService {
                     "Payment received! KES %s from %s (%s). MPesa Ref: %s. KilimoChain",
                     amountStr, buyerName, buyerPhone, mpesaRef);
 
-            africasTalkingService.sendSms(farmerPhone, sms);
+            tiaraNotificationService.sendSms(farmerPhone, sms);
             log.info("Payment notification sent to farmer: {}", farmerPhone);
         } catch (Exception e) {
             log.error("Failed to notify farmer after payment: {}", e.getMessage());

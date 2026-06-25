@@ -30,7 +30,7 @@ public class SecurityConfig {
 
                         // ── Fully public ──────────────────────────────
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/sms/**").permitAll()
+                        .requestMatchers("/ussd/**").permitAll()
                         .requestMatchers("/api/mpesa/callback").permitAll()
                         .requestMatchers("/api/admin/login").permitAll()
                         .requestMatchers("/api/admin/register").permitAll()
@@ -39,6 +39,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/market-prices/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/harvests/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/farmers/**").permitAll()
+
+                        // ── Admin buyer list ──────────────────────────
+                        .requestMatchers(HttpMethod.GET, "/api/admin/buyers/**")
+                                .hasAnyRole("SUPER_ADMIN", "COOPERATIVE_MANAGER")
 
                         // ── Cooperative managers + super admins ───────
                         .requestMatchers("/api/admin/analytics/**")

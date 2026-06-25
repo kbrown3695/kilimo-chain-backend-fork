@@ -78,6 +78,14 @@ public class AdminController {
         return ResponseEntity.ok(farmerService.updateStatus(id, status));
     }
 
+    // ── Buyer management ─────────────────────────────────────────
+
+    @GetMapping("/buyers")
+    public ResponseEntity<List<?>> getAllBuyers() {
+        log.info("GET /api/admin/buyers");
+        return ResponseEntity.ok(buyerService.getAllBuyers());
+    }
+
     // ── Buyer status management ───────────────────────────────────
 
     @PutMapping("/buyers/{id}/status")
