@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,11 +43,64 @@ public class HarvestService {
         return harvestRepository.findById(id);
     }
 
+    public Optional<Harvest> getHarvestByIdWithFarmer(Long id) {
+        return harvestRepository.findByIdWithFarmer(id);
+    }
+
     public Harvest updateHarvestStatus(Long id, HarvestStatus status) {
         return harvestRepository.findById(id).map(harvest -> {
             harvest.setStatus(status);
             log.info("Updated harvest ID: {} to status: {}", id, status);
             return harvestRepository.save(harvest);
         }).orElseThrow(() -> new RuntimeException("Harvest not found with id: " + id));
+    }
+
+    /**
+     * Update all fields of a harvest
+     */
+    public Harvest updateHarvest(Harvest harvest) {
+        log.info("Updating harvest ID: {} - Crop: {}, Qty: {}, Unit: {}, Price: {}",
+                harvest.getId(), harvest.getCropName(), harvest.getQuantity(),
+                harvest.getUnit(), harvest.getPricePerUnit());
+        return harvestRepository.save(harvest);
+    }
+
+    /**
+     * Update harvest with specific fields
+     */
+    public Harvest updateHarvest(Long id, String cropName, BigDecimal quantity, String unit,
+            BigDecimal pricePerUnit, BigDecimal pricePerKg,
+            BigDecimal quantityKg, String county, String category) {
+        return harvestRepository.findById(id).map(harvest -> {
+            if (cropName != null)
+                harvest.setCropName(cropName);
+            if (quantity != null)
+                harvest.setQuantity(quantity);
+            if (unit != null)
+                harvest.setUnit(unit);
+            if (pricePerUnit != null)
+                harvest.setPricePerUnit(pricePerUnit);
+            if (pricePerKg != null)
+                harvest.setPricePerKg(pricePerKg);
+            if (quantityKg != null)
+                harvest.setQuantityKg(quantityKg);
+            if (county != null)
+                harvest.setCounty(county);
+            if (category != null)
+                harvest.setCategory(category);
+            log.info("Updated harvest ID: {}", id);
+            return harvestRepository.save(harvest);
+        }).orElseThrow(() -> new RuntimeException("Harvest not found with id: " + id));
+    }
+
+    /**
+     * Delete a harvest (admin use only)
+     */
+    public void deleteHarvest(Long id) {
+        if (!harvestRepository.existsById(id)) {
+            throw new RuntimeException("Harvest not found with id: " + id);
+        }
+        harvestRepository.deleteById(id);
+        log.info("Deleted harvest ID: {}", id);
     }
 }

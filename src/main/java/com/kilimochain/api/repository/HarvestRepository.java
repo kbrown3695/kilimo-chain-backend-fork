@@ -4,9 +4,11 @@ import com.kilimochain.api.entity.Harvest;
 import com.kilimochain.api.entity.Harvest.HarvestStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface HarvestRepository extends JpaRepository<Harvest, Long> {
@@ -25,4 +27,7 @@ public interface HarvestRepository extends JpaRepository<Harvest, Long> {
 
     @Query("SELECT h.cropName, COUNT(h) FROM Harvest h WHERE h.status = 'AVAILABLE' GROUP BY h.cropName ORDER BY COUNT(h) DESC")
     List<Object[]> countAvailableByCropName();
+
+    @Query("SELECT h FROM Harvest h JOIN FETCH h.farmer WHERE h.id = :id")
+    Optional<Harvest> findByIdWithFarmer(@Param("id") Long id);
 }

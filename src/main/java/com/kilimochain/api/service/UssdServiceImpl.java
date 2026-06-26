@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -19,35 +20,34 @@ import java.util.Set;
 @Slf4j
 public class UssdServiceImpl implements UssdService {
 
-    private final FarmerService      farmerService;
-    private final HarvestService     harvestService;
+    private final FarmerService farmerService;
+    private final HarvestService harvestService;
     private final MarketPriceService marketPriceService;
-    private final SmsLogRepository   smsLogRepository;
-    private final SmsRateLimiter     smsRateLimiter;
-    private final UssdSessionStore   sessionStore;
+    private final SmsLogRepository smsLogRepository;
+    private final SmsRateLimiter smsRateLimiter;
+    private final UssdSessionStore sessionStore;
+    private final TiaraNotificationService notificationService;
 
     // ── menus ────────────────────────────────────────────────────────
 
-    private static final String MAIN_MENU =
-        "CON Welcome to Kilimo-Chain\n\n" +
-        "1. Register\n" +
-        "2. My Profile\n" +
-        "3. Add Harvest\n" +
-        "4. My Harvests\n" +
-        "5. Market Prices\n" +
-        "6. Help";
+    private static final String MAIN_MENU = "CON Welcome to Kilimo-Chain\n\n" +
+            "1. Register\n" +
+            "2. My Profile\n" +
+            "3. Add Harvest\n" +
+            "4. My Harvests\n" +
+            "5. Market Prices\n" +
+            "6. Help";
 
     // ── validation constants ─────────────────────────────────────────
 
     private static final Set<String> KENYAN_COUNTIES = Set.of(
-        "nairobi","mombasa","kwale","kilifi","tana river","lamu","taita taveta",
-        "garissa","wajir","mandera","marsabit","isiolo","meru","tharaka nithi",
-        "embu","kitui","machakos","makueni","nyandarua","nyeri","kirinyaga",
-        "murang'a","kiambu","turkana","west pokot","samburu","trans nzoia",
-        "uasin gishu","elgeyo marakwet","nandi","baringo","laikipia","nakuru",
-        "narok","kajiado","kericho","bomet","kakamega","vihiga","bungoma",
-        "busia","siaya","kisumu","homa bay","migori","kisii","nyamira"
-    );
+            "nairobi", "mombasa", "kwale", "kilifi", "tana river", "lamu", "taita taveta",
+            "garissa", "wajir", "mandera", "marsabit", "isiolo", "meru", "tharaka nithi",
+            "embu", "kitui", "machakos", "makueni", "nyandarua", "nyeri", "kirinyaga",
+            "murang'a", "kiambu", "turkana", "west pokot", "samburu", "trans nzoia",
+            "uasin gishu", "elgeyo marakwet", "nandi", "baringo", "laikipia", "nakuru",
+            "narok", "kajiado", "kericho", "bomet", "kakamega", "vihiga", "bungoma",
+            "busia", "siaya", "kisumu", "homa bay", "migori", "kisii", "nyamira");
 
     private static final Set<String> VALID_UNITS = Set.of("KG", "BAGS", "TONS");
 
@@ -70,7 +70,6 @@ public class UssdServiceImpl implements UssdService {
             session.reset();
             response = MAIN_MENU;
         } else {
-            // Only the last segment is what the user just typed
             String[] parts = input.split("\\*");
             String last = parts[parts.length - 1].trim();
             response = route(sessionId, session, msisdn, last);
@@ -85,69 +84,142 @@ public class UssdServiceImpl implements UssdService {
 
     private String route(String sessionId, Session session, String msisdn, String last) {
 
-        // No active flow — user is at main menu
         if (session.flow.isEmpty()) {
             return handleMainMenu(session, msisdn, last);
         }
 
-        // "00" = jump straight to main menu from anywhere
         if ("00".equals(last)) {
             session.reset();
             return MAIN_MENU;
         }
 
-        // "0" at any point = go back one step (or main menu if at step 1)
         if ("0".equals(last)) {
             return goBack(sessionId, session);
         }
 
         return switch (session.flow) {
             case "REGISTER" -> registerStep(sessionId, session, msisdn, last);
-            case "HARVEST"  -> harvestStep(sessionId, session, msisdn, last);
-            default -> { session.reset(); yield MAIN_MENU; }
+            case "HARVEST" -> harvestStep(sessionId, session, msisdn, last);
+            case "MY_HARVESTS" -> myHarvestsStep(sessionId, session, msisdn, last);
+            case "EDIT_HARVEST" -> editHarvestStep(sessionId, session, msisdn, last);
+            case "REMOVE_HARVEST" -> removeHarvestStep(sessionId, session, msisdn, last);
+            default -> {
+                session.reset();
+                yield MAIN_MENU;
+            }
         };
     }
 
     private String handleMainMenu(Session session, String msisdn, String input) {
         return switch (input) {
-            case "1" -> { session.flow = "REGISTER"; session.step = 1; yield prompt(session); }
+            case "1" -> {
+                session.flow = "REGISTER";
+                session.step = 1;
+                yield prompt(session);
+            }
             case "2" -> profileResponse(msisdn);
             case "3" -> {
                 var farmerOpt = farmerService.getFarmerByPhone(msisdn);
-                if (farmerOpt.isEmpty()) yield "END Please register first (option 1).";
-                session.flow = "HARVEST"; session.step = 1; yield prompt(session);
+                if (farmerOpt.isEmpty())
+                    yield "END Please register first (option 1).";
+                session.flow = "HARVEST";
+                session.step = 1;
+                yield prompt(session);
             }
-            case "4" -> myHarvestsResponse(msisdn);
+            case "4" -> {
+                var farmerOpt = farmerService.getFarmerByPhone(msisdn);
+                if (farmerOpt.isEmpty())
+                    yield "END Please register first (option 1).";
+                session.flow = "MY_HARVESTS";
+                session.step = 1;
+                yield myHarvestsList(session, msisdn);
+            }
             case "5" -> marketPricesResponse();
             case "6" -> helpResponse();
-            default  -> "CON Invalid option.\n\n" + MAIN_MENU.replace("CON ", "");
+            default -> "CON Invalid option.\n\n" + MAIN_MENU.replace("CON ", "");
         };
     }
 
     // ── back navigation ───────────────────────────────────────────────
 
     private String goBack(String sessionId, Session session) {
+        // MY_HARVESTS: step 1 (list) → main menu, step 2 (detail) → list
+        if ("MY_HARVESTS".equals(session.flow)) {
+            if (session.step <= 1) {
+                session.reset();
+                return MAIN_MENU;
+            }
+            session.step = 1;
+            return myHarvestsList(session, null);
+        }
+
+        // EDIT_HARVEST: step 1 (field select) → harvest detail; step 2+ → step 1
+        if ("EDIT_HARVEST".equals(session.flow)) {
+            if (session.step <= 1) {
+                session.flow = "MY_HARVESTS";
+                session.step = 2;
+                return buildHarvestDetailScreen(session);
+            }
+            session.step = 1;
+            session.data.remove("editField");
+            session.data.remove("newQuantity");
+            session.data.remove("newPrice");
+            session.data.remove("newUnit");
+            session.data.remove("newBagWeight");
+            return buildEditFieldScreen(session);
+        }
+
+        // REMOVE_HARVEST: any step → harvest detail
+        if ("REMOVE_HARVEST".equals(session.flow)) {
+            session.flow = "MY_HARVESTS";
+            session.step = 2;
+            return buildHarvestDetailScreen(session);
+        }
+
+        // Standard flows (REGISTER, HARVEST)
         if (session.step <= 1) {
             session.reset();
             return MAIN_MENU;
         }
         session.step--;
-        // HARVEST: if going back from price (step 5) and unit isn't BAGS, skip step 4
         if ("HARVEST".equals(session.flow) && session.step == 4) {
             String unit = session.data.get(dataKey("HARVEST", 3));
-            if (unit == null || !"BAGS".equals(unit)) {
+            if (unit == null || !"BAGS".equals(unit))
                 session.step = 3;
-            }
         }
-        session.data.remove(dataKey(session.flow, session.step));
-        if ("HARVEST".equals(session.flow) && session.step <= 3) {
+        session.data.remove(dataKey(session.flow, session.step + 1));
+        if ("HARVEST".equals(session.flow) && session.step <= 3)
             session.data.remove("bagWeight");
-        }
-        // Confirmation step uses a custom screen; all other steps use prompt()
-        if ("HARVEST".equals(session.flow) && session.step == 6) {
+        if ("HARVEST".equals(session.flow) && session.step == 6)
             return harvestConfirmation(session);
-        }
         return prompt(session);
+    }
+
+    private String buildHarvestDetailScreen(Session session) {
+        String crop = session.data.getOrDefault("selectedHarvestCrop", "Harvest");
+        String qty = session.data.getOrDefault("selectedHarvestQty", "?");
+        String unit = session.data.getOrDefault("selectedHarvestUnit", "");
+        String price = session.data.getOrDefault("selectedHarvestPrice", "?");
+        return "CON " + crop + ":\n" +
+                "Quantity: " + qty + " " + unit + "\n" +
+                "Price: KES " + price + "/" + unit + "\n\n" +
+                "1. Edit Harvest\n" +
+                "2. Request Removal\n" +
+                "0. Back\n" +
+                "00. Main Menu";
+    }
+
+    private String buildEditFieldScreen(Session session) {
+        String crop = session.data.getOrDefault("selectedHarvestCrop", "Harvest");
+        String qty = session.data.getOrDefault("selectedHarvestQty", "?");
+        String unit = session.data.getOrDefault("selectedHarvestUnit", "");
+        String price = session.data.getOrDefault("selectedHarvestPrice", "?");
+        return "CON Edit " + crop + ":\n\n" +
+                "1. Edit Quantity (" + qty + " " + unit + ")\n" +
+                "2. Edit Price (KES " + price + "/" + unit + ")\n" +
+                "3. Edit Unit (" + unit + ")\n\n" +
+                "0. Back\n" +
+                "00. Main Menu";
     }
 
     // ── REGISTER flow ────────────────────────────────────────────────
@@ -157,7 +229,8 @@ public class UssdServiceImpl implements UssdService {
 
             case 1 -> {
                 String err = validateName(last);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put(dataKey(session.flow, 1), last);
                 session.step = 2;
                 yield prompt(session);
@@ -165,7 +238,8 @@ public class UssdServiceImpl implements UssdService {
 
             case 2 -> {
                 String err = validateCounty(last);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put(dataKey(session.flow, 2), last.trim());
                 session.step = 3;
                 yield prompt(session);
@@ -173,7 +247,8 @@ public class UssdServiceImpl implements UssdService {
 
             case 3 -> {
                 String err = validateLocation(last);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 if (farmerService.getFarmerByPhone(msisdn).isPresent()) {
                     sessionStore.end(sessionId);
                     yield "END You are already registered on KilimoChain.";
@@ -196,7 +271,10 @@ public class UssdServiceImpl implements UssdService {
                 }
             }
 
-            default -> { session.reset(); yield MAIN_MENU; }
+            default -> {
+                session.reset();
+                yield MAIN_MENU;
+            }
         };
     }
 
@@ -207,7 +285,8 @@ public class UssdServiceImpl implements UssdService {
 
             case 1 -> {
                 String err = validateCropName(last);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put(dataKey(session.flow, 1), last.trim());
                 session.step = 2;
                 yield prompt(session);
@@ -216,7 +295,8 @@ public class UssdServiceImpl implements UssdService {
             case 2 -> {
                 String qty = cleanNumeric(last);
                 String err = validateQuantity(qty);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put(dataKey(session.flow, 2), qty);
                 session.step = 3;
                 yield prompt(session);
@@ -225,47 +305,47 @@ public class UssdServiceImpl implements UssdService {
             case 3 -> {
                 String normalized = normalizeUnit(last);
                 String err = validateUnit(normalized);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put(dataKey(session.flow, 3), normalized);
-                // BAGS needs an extra step to capture the weight per bag
                 session.step = "BAGS".equals(normalized) ? 4 : 5;
                 yield prompt(session);
             }
 
             case 4 -> {
-                // Bag-weight step — only reached when unit = BAGS
-                String wt  = cleanNumeric(last);
+                String wt = cleanNumeric(last);
                 String err = validateBagWeight(wt);
-                if (err != null) yield error(err, session);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put("bagWeight", wt);
                 session.step = 5;
                 yield prompt(session);
             }
 
             case 5 -> {
-                // Price — clean, validate, store, show confirmation
                 String price = cleanNumeric(last);
-                String err   = validatePrice(price);
-                if (err != null) yield error(err, session);
+                String err = validatePrice(price);
+                if (err != null)
+                    yield error(err, session);
                 session.data.put(dataKey(session.flow, 5), price);
                 session.step = 6;
                 yield harvestConfirmation(session);
             }
 
             case 6 -> {
-                // Confirmation — "1" saves, anything else re-shows summary
-                if (!"1".equals(last)) yield harvestConfirmation(session);
+                if (!"1".equals(last))
+                    yield harvestConfirmation(session);
                 var farmerOpt = farmerService.getFarmerByPhone(msisdn);
                 if (farmerOpt.isEmpty()) {
                     sessionStore.end(sessionId);
                     yield "END Please register first (dial *384# → option 1).";
                 }
                 try {
-                    String unitVal   = session.data.get(dataKey("HARVEST", 3));
-                    BigDecimal qty   = new BigDecimal(session.data.get(dataKey("HARVEST", 2)));
+                    String unitVal = session.data.get(dataKey("HARVEST", 3));
+                    BigDecimal qty = new BigDecimal(session.data.get(dataKey("HARVEST", 2)));
                     BigDecimal price = new BigDecimal(session.data.get(dataKey("HARVEST", 5)));
                     BigDecimal bagWt = bagWeight(session, unitVal);
-                    Harvest harvest  = new Harvest();
+                    Harvest harvest = new Harvest();
                     harvest.setFarmer(farmerOpt.get());
                     harvest.setCropName(session.data.get(dataKey("HARVEST", 1)));
                     harvest.setQuantity(qty);
@@ -278,62 +358,506 @@ public class UssdServiceImpl implements UssdService {
                     harvestService.addHarvest(harvest);
                     sessionStore.end(sessionId);
                     yield "END Harvest saved!\n" +
-                          qty.stripTrailingZeros().toPlainString() + " " + unitVal +
-                          " of " + harvest.getCropName() +
-                          " @ KES " + price.stripTrailingZeros().toPlainString() + "/unit.";
+                            qty.stripTrailingZeros().toPlainString() + " " + unitVal +
+                            " of " + harvest.getCropName() +
+                            " @ KES " + price.stripTrailingZeros().toPlainString() + "/unit.";
                 } catch (Exception ex) {
                     sessionStore.end(sessionId);
                     yield "END Failed to save harvest. Please try again.";
                 }
             }
 
-            default -> { session.reset(); yield MAIN_MENU; }
+            default -> {
+                session.reset();
+                yield MAIN_MENU;
+            }
         };
+    }
+
+    // ── MY HARVESTS flow ─────────────────────────────────────────────
+
+    private String myHarvestsList(Session session, String msisdn) {
+        if (msisdn == null && session != null) {
+            msisdn = session.data.get("farmerPhone");
+        }
+        if (msisdn == null) {
+            return "END Session expired. Please dial *384# again.";
+        }
+
+        var farmerOpt = farmerService.getFarmerByPhone(msisdn);
+        if (farmerOpt.isEmpty()) {
+            return "END Please register first (option 1).";
+        }
+
+        var harvests = harvestService.getHarvestsByFarmer(farmerOpt.get().getId());
+        if (harvests.isEmpty()) {
+            session.data.put("noHarvests", "true");
+            return "END No harvests yet. Select 3 to add one.";
+        }
+
+        session.data.put("farmerPhone", msisdn);
+        session.data.put("harvestCount", String.valueOf(harvests.size()));
+
+        StringBuilder sb = new StringBuilder("CON Select harvest:\n");
+        int idx = 1;
+        for (Harvest h : harvests) {
+            sb.append(idx).append(". ").append(h.getCropName())
+                    .append(": ").append(h.getQuantity().stripTrailingZeros().toPlainString())
+                    .append(" ").append(h.getUnit())
+                    .append(" @ KES ").append(h.getPricePerUnit().stripTrailingZeros().toPlainString())
+                    .append("\n");
+            session.data.put("harvest_" + idx, String.valueOf(h.getId()));
+            idx++;
+        }
+        sb.append("\nSelect number to manage harvest\n")
+                .append("0. Back\n")
+                .append("00. Main Menu");
+
+        return sb.toString();
+    }
+
+    private String myHarvestsStep(String sessionId, Session session, String msisdn, String last) {
+        if ("0".equals(last)) {
+            session.reset();
+            return MAIN_MENU;
+        }
+        if ("00".equals(last)) {
+            session.reset();
+            return MAIN_MENU;
+        }
+
+        if (session.step == 1) {
+            try {
+                int idx = Integer.parseInt(last);
+                String harvestIdStr = session.data.get("harvest_" + idx);
+                if (harvestIdStr == null) {
+                    return "CON Invalid selection.\n\n" + myHarvestsList(session, msisdn);
+                }
+
+                Long harvestId = Long.parseLong(harvestIdStr);
+                var harvestOpt = harvestService.getHarvestById(harvestId);
+                if (harvestOpt.isEmpty()) {
+                    return "END Harvest no longer exists.";
+                }
+
+                Harvest harvest = harvestOpt.get();
+                session.data.put("selectedHarvestId", harvestIdStr);
+                session.data.put("selectedHarvestCrop", harvest.getCropName());
+                session.data.put("selectedHarvestQty", harvest.getQuantity().toPlainString());
+                session.data.put("selectedHarvestUnit", harvest.getUnit());
+                session.data.put("selectedHarvestPrice", harvest.getPricePerUnit().toPlainString());
+
+                session.step = 2;
+
+                return "CON " + harvest.getCropName() + ":\n" +
+                        "Quantity: " + harvest.getQuantity().stripTrailingZeros().toPlainString() + " "
+                        + harvest.getUnit() + "\n" +
+                        "Price: KES " + harvest.getPricePerUnit().stripTrailingZeros().toPlainString() + "/"
+                        + harvest.getUnit() + "\n\n" +
+                        "1. Edit Harvest\n" +
+                        "2. Request Removal\n" +
+                        "0. Back\n" +
+                        "00. Main Menu";
+
+            } catch (NumberFormatException e) {
+                return "CON Invalid option.\n\n" + myHarvestsList(session, msisdn);
+            }
+        } else if (session.step == 2) {
+            switch (last) {
+                case "1":
+                    session.flow = "EDIT_HARVEST";
+                    session.step = 1;
+                    return buildEditFieldScreen(session);
+
+                case "2":
+                    session.flow = "REMOVE_HARVEST";
+                    session.step = 1;
+                    String cropName = session.data.getOrDefault("selectedHarvestCrop", "this harvest");
+                    return "CON Confirm removal request for " + cropName + ":\n\n" +
+                            "This will notify admin to remove this harvest\n" +
+                            "from the marketplace.\n\n" +
+                            "1. Confirm Request\n" +
+                            "2. Cancel\n" +
+                            "0. Back\n" +
+                            "00. Main Menu";
+
+                case "0":
+                    session.step = 1;
+                    return myHarvestsList(session, msisdn);
+
+                case "00":
+                    session.reset();
+                    return MAIN_MENU;
+
+                default:
+                    return buildHarvestDetailScreen(session);
+            }
+        }
+
+        session.reset();
+        return MAIN_MENU;
+    }
+
+    // ── EDIT HARVEST flow ────────────────────────────────────────────
+
+    private String editHarvestStep(String sessionId, Session session, String msisdn, String last) {
+        if (session.step == 1) {
+            switch (last) {
+                case "1":
+                    session.data.put("editField", "quantity");
+                    session.step = 2;
+                    return "CON Enter new quantity for " +
+                            session.data.get("selectedHarvestCrop") + ":\n" +
+                            "(Current: " + session.data.get("selectedHarvestQty") + " " +
+                            session.data.get("selectedHarvestUnit") + ")\n\n" +
+                            "0. Back\n00. Main Menu";
+
+                case "2":
+                    session.data.put("editField", "price");
+                    session.step = 2;
+                    return "CON Enter new price per " +
+                            session.data.get("selectedHarvestUnit") + " for " +
+                            session.data.get("selectedHarvestCrop") + ":\n" +
+                            "(Current: KES " + session.data.get("selectedHarvestPrice") + ")\n\n" +
+                            "0. Back\n00. Main Menu";
+
+                case "3":
+                    session.data.put("editField", "unit");
+                    session.step = 2;
+                    return "CON Select new unit for " +
+                            session.data.get("selectedHarvestCrop") + ":\n" +
+                            "(Current: " + session.data.get("selectedHarvestUnit") + ")\n\n" +
+                            "1. KG\n2. BAGS\n3. TONS\n\n" +
+                            "0. Back\n00. Main Menu";
+
+                case "0":
+                    session.flow = "MY_HARVESTS";
+                    session.step = 2;
+                    return buildHarvestDetailScreen(session);
+
+                case "00":
+                    session.reset();
+                    return MAIN_MENU;
+
+                default:
+                    return "CON Invalid option.\n\n" + buildEditFieldScreen(session);
+            }
+        }
+
+        // Step 2+ continues...
+        String harvestIdStr = session.data.get("selectedHarvestId");
+        if (harvestIdStr == null) {
+            session.reset();
+            return "END Session expired. Please start again.";
+        }
+
+        Long harvestId = Long.parseLong(harvestIdStr);
+        var harvestOpt = harvestService.getHarvestById(harvestId);
+        if (harvestOpt.isEmpty()) {
+            session.reset();
+            return "END Harvest no longer exists.";
+        }
+
+        Harvest harvest = harvestOpt.get();
+        String field = session.data.get("editField");
+
+        if (session.step == 2) {
+            if ("quantity".equals(field)) {
+                String qty = cleanNumeric(last);
+                String err = validateQuantity(qty);
+                if (err != null) {
+                    return "CON " + err + "\n\n" +
+                            "Enter new quantity:\n" +
+                            "0. Back\n00. Main Menu";
+                }
+                BigDecimal newQty = new BigDecimal(qty);
+                session.data.put("newQuantity", qty);
+                session.step = 3;
+                return "CON Confirm changes for " + harvest.getCropName() + ":\n" +
+                        "Quantity: " + harvest.getQuantity().stripTrailingZeros().toPlainString() +
+                        " " + harvest.getUnit() + " → " + newQty.stripTrailingZeros().toPlainString() +
+                        " " + harvest.getUnit() + "\n\n" +
+                        "1. Confirm\n" +
+                        "2. Cancel\n" +
+                        "0. Back\n00. Main Menu";
+
+            } else if ("price".equals(field)) {
+                String price = cleanNumeric(last);
+                String err = validatePrice(price);
+                if (err != null) {
+                    return "CON " + err + "\n\n" +
+                            "Enter new price:\n" +
+                            "0. Back\n00. Main Menu";
+                }
+                BigDecimal newPrice = new BigDecimal(price);
+                session.data.put("newPrice", price);
+                session.step = 3;
+                return "CON Confirm changes for " + harvest.getCropName() + ":\n" +
+                        "Price: KES " + harvest.getPricePerUnit().stripTrailingZeros().toPlainString() +
+                        "/" + harvest.getUnit() + " → KES " + newPrice.stripTrailingZeros().toPlainString() +
+                        "/" + harvest.getUnit() + "\n\n" +
+                        "1. Confirm\n" +
+                        "2. Cancel\n" +
+                        "0. Back\n00. Main Menu";
+
+            } else if ("unit".equals(field)) {
+                String normalized = normalizeUnit(last);
+                String err = validateUnit(normalized);
+                if (err != null) {
+                    return "CON " + err + "\n\n" +
+                            "Select unit:\n" +
+                            "1. KG\n2. BAGS\n3. TONS\n\n" +
+                            "0. Back\n00. Main Menu";
+                }
+                session.data.put("newUnit", normalized);
+
+                if ("BAGS".equals(normalized)) {
+                    session.step = 4;
+                    return "CON Enter bag weight in KG:\n" +
+                            "(e.g. 90 for 90kg bag)\n\n" +
+                            "0. Back\n00. Main Menu";
+                } else {
+                    session.step = 3;
+                    BigDecimal bagWt = "KG".equals(normalized) ? BigDecimal.ONE : BigDecimal.valueOf(1000);
+                    return confirmUnitChange(session, harvest, normalized, bagWt);
+                }
+            }
+        }
+
+        if (session.step == 3) {
+            if ("1".equals(last)) {
+                return saveEditChanges(sessionId, session, msisdn);
+            } else if ("2".equals(last) || "0".equals(last)) {
+                session.flow = "MY_HARVESTS";
+                session.step = 2;
+                return buildHarvestDetailScreen(session);
+            } else if ("00".equals(last)) {
+                session.reset();
+                return MAIN_MENU;
+            } else {
+                return "CON Invalid option.\n\n" +
+                        "1. Confirm\n" +
+                        "2. Cancel\n" +
+                        "0. Back\n00. Main Menu";
+            }
+        }
+
+        if (session.step == 4) {
+            String wt = cleanNumeric(last);
+            String err = validateBagWeight(wt);
+            if (err != null) {
+                return "CON " + err + "\n\n" +
+                        "Enter bag weight in KG:\n" +
+                        "0. Back\n00. Main Menu";
+            }
+            BigDecimal bagWt = new BigDecimal(wt);
+            session.data.put("newBagWeight", wt);
+            session.step = 3;
+            return confirmUnitChange(session, harvest, session.data.get("newUnit"), bagWt);
+        }
+
+        session.reset();
+        return MAIN_MENU;
+    }
+
+    private String confirmUnitChange(Session session, Harvest harvest, String newUnit, BigDecimal bagWt) {
+        String oldUnit = harvest.getUnit();
+        BigDecimal oldQty = harvest.getQuantity();
+        BigDecimal oldPrice = harvest.getPricePerUnit();
+
+        BigDecimal oldKgQty = toQuantityKg(oldQty, oldUnit,
+                "BAGS".equals(oldUnit) ? new BigDecimal(session.data.getOrDefault("oldBagWeight", "90"))
+                        : BigDecimal.ONE);
+        BigDecimal newQty = toQuantityKg(BigDecimal.ONE, newUnit, bagWt);
+        newQty = oldKgQty.divide(newQty, 2, java.math.RoundingMode.HALF_UP);
+
+        session.data.put("newQuantity", newQty.toPlainString());
+        session.data.put("newPrice", oldPrice.toPlainString());
+
+        return "CON Confirm unit change for " + harvest.getCropName() + ":\n" +
+                oldQty.stripTrailingZeros().toPlainString() + " " + oldUnit +
+                " → " + newQty.stripTrailingZeros().toPlainString() + " " + newUnit + "\n" +
+                "(" + oldKgQty.stripTrailingZeros().toPlainString() + " KG)\n\n" +
+                "1. Confirm\n" +
+                "2. Cancel\n" +
+                "0. Back\n00. Main Menu";
+    }
+
+    private String saveEditChanges(String sessionId, Session session, String msisdn) {
+        try {
+            String harvestIdStr = session.data.get("selectedHarvestId");
+            if (harvestIdStr == null) {
+                session.reset();
+                return "END Session expired. Please try again.";
+            }
+
+            Long harvestId = Long.parseLong(harvestIdStr);
+            var harvestOpt = harvestService.getHarvestById(harvestId);
+            if (harvestOpt.isEmpty()) {
+                session.reset();
+                return "END Harvest no longer exists.";
+            }
+
+            Harvest harvest = harvestOpt.get();
+            String field = session.data.get("editField");
+
+            if ("quantity".equals(field)) {
+                BigDecimal newQty = new BigDecimal(session.data.get("newQuantity"));
+                BigDecimal bagWt = deriveEffectiveBagWeight(harvest);
+                harvest.setQuantity(newQty);
+                harvest.setQuantityKg(toQuantityKg(newQty, harvest.getUnit(), bagWt));
+            } else if ("price".equals(field)) {
+                BigDecimal newPrice = new BigDecimal(session.data.get("newPrice"));
+                BigDecimal bagWt = deriveEffectiveBagWeight(harvest);
+                harvest.setPricePerUnit(newPrice);
+                harvest.setPricePerKg(toPricePerKg(newPrice, harvest.getUnit(), bagWt));
+            } else if ("unit".equals(field)) {
+                String newUnit = session.data.get("newUnit");
+                BigDecimal newQty = new BigDecimal(session.data.get("newQuantity"));
+                BigDecimal newPrice = new BigDecimal(session.data.get("newPrice"));
+                BigDecimal bagWt = new BigDecimal(session.data.getOrDefault("newBagWeight", "90"));
+                harvest.setUnit(newUnit);
+                harvest.setQuantity(newQty);
+                harvest.setPricePerUnit(newPrice);
+                harvest.setPricePerKg(toPricePerKg(newPrice, newUnit, bagWt));
+                harvest.setQuantityKg(toQuantityKg(newQty, newUnit, bagWt));
+            }
+
+            harvestService.updateHarvest(harvest);
+
+            String message = "Harvest updated: " + harvest.getCropName() + " - " +
+                    harvest.getQuantity().stripTrailingZeros().toPlainString() + " " + harvest.getUnit() +
+                    " @ KES " + harvest.getPricePerUnit().stripTrailingZeros().toPlainString() + "/unit";
+            notificationService.sendSms(msisdn, message);
+
+            sessionStore.end(sessionId);
+            return "END Harvest updated successfully!\n\n" +
+                    harvest.getCropName() + ": " +
+                    harvest.getQuantity().stripTrailingZeros().toPlainString() + " " + harvest.getUnit() +
+                    " @ KES " + harvest.getPricePerUnit().stripTrailingZeros().toPlainString() + "/unit";
+
+        } catch (Exception ex) {
+            log.error("Failed to update harvest", ex);
+            sessionStore.end(sessionId);
+            return "END Failed to update harvest. Please try again.";
+        }
+    }
+
+    // ── REMOVE HARVEST flow ──────────────────────────────────────────
+
+    private String removeHarvestStep(String sessionId, Session session, String msisdn, String last) {
+        if (session.step == 1) {
+            if ("1".equals(last)) {
+                try {
+                    String harvestIdStr = session.data.get("selectedHarvestId");
+                    if (harvestIdStr == null) {
+                        session.reset();
+                        return "END Session expired. Please start again.";
+                    }
+
+                    Long harvestId = Long.parseLong(harvestIdStr);
+                    var harvestOpt = harvestService.getHarvestByIdWithFarmer(harvestId);
+                    if (harvestOpt.isEmpty()) {
+                        session.reset();
+                        return "END Harvest no longer exists.";
+                    }
+                    Harvest harvest = harvestOpt.get();
+
+                    Farmer farmer = harvest.getFarmer();
+                    String farmerName = farmer.getName();
+                    String farmerPhone = farmer.getPhoneNumber();
+                    String cropName = harvest.getCropName();
+                    String qty = harvest.getQuantity().stripTrailingZeros().toPlainString();
+                    String unit = harvest.getUnit();
+                    String price = harvest.getPricePerUnit().stripTrailingZeros().toPlainString();
+                    String county = harvest.getCounty();
+
+                    harvestService.updateHarvestStatus(harvestId, Harvest.HarvestStatus.EXPIRED);
+
+                    // Send SMS to farmer
+                    try {
+                        notificationService.sendSms(msisdn,
+                                "Removal request for " + cropName +
+                                        " submitted. Admin will process it shortly.");
+                    } catch (Exception e) {
+                        log.warn("Failed to send SMS to farmer: {}", e.getMessage());
+                    }
+
+                    // Send SMS to admin
+                    try {
+                        notificationService.sendSms("+254700000000",
+                                "REMOVAL REQUEST:\n" +
+                                        "Farmer: " + farmerName +
+                                        " (" + farmerPhone + ")\n" +
+                                        "Crop: " + cropName + " - " +
+                                        qty + " " + unit + "\n" +
+                                        "Price: KES " + price +
+                                        "/" + unit + "\nCounty: " + county + "\n" +
+                                        "ACTION REQUIRED: Review and remove from marketplace.");
+                    } catch (Exception e) {
+                        log.warn("Failed to send SMS to admin: {}", e.getMessage());
+                    }
+
+                    sessionStore.end(sessionId);
+                    return "END Removal request submitted!\nAdmin has been notified.\n" +
+                            cropName + " will be removed from the marketplace.\n" +
+                            "You will receive SMS confirmation.";
+
+                } catch (Exception ex) {
+                    log.error("Failed to process removal request", ex);
+                    sessionStore.end(sessionId);
+                    return "END Failed to process request. Please try again.";
+                }
+            } else if ("2".equals(last) || "0".equals(last)) {
+                session.flow = "MY_HARVESTS";
+                session.step = 2;
+                return buildHarvestDetailScreen(session);
+            } else if ("00".equals(last)) {
+                session.reset();
+                return MAIN_MENU;
+            } else {
+                String cropName = session.data.getOrDefault("selectedHarvestCrop", "this harvest");
+                return "CON Confirm removal request for " + cropName + ":\n\n" +
+                        "1. Confirm Request\n" +
+                        "2. Cancel\n" +
+                        "0. Back\n" +
+                        "00. Main Menu";
+            }
+        }
+
+        session.reset();
+        return MAIN_MENU;
     }
 
     // ── immediate responses ──────────────────────────────────────────
 
     private String profileResponse(String msisdn) {
-        return farmerService.getFarmerByPhone(msisdn).map(f ->
-            String.format(
+        return farmerService.getFarmerByPhone(msisdn).map(f -> String.format(
                 "END Name: %s\nPhone: %s\nCounty: %s\nLocation: %s\nStatus: %s",
-                f.getName(), f.getPhoneNumber(), f.getCounty(), f.getLocation(), f.getStatus()
-            )
-        ).orElse("END Not registered. Dial *384# and select 1.");
+                f.getName(), f.getPhoneNumber(), f.getCounty(), f.getLocation(), f.getStatus()))
+                .orElse("END Not registered. Dial *384# and select 1.");
     }
-
-    private String myHarvestsResponse(String msisdn) {
-        var farmerOpt = farmerService.getFarmerByPhone(msisdn);
-        if (farmerOpt.isEmpty()) return "END Please register first (option 1).";
-        var harvests = harvestService.getHarvestsByFarmer(farmerOpt.get().getId());
-        if (harvests.isEmpty()) return "END No harvests yet. Select 3 to add one.";
-        StringBuilder sb = new StringBuilder("END Your Harvests:");
-        harvests.forEach(h -> sb.append("\n")
-            .append(h.getCropName()).append(": ")
-            .append(h.getQuantity()).append(" ").append(h.getUnit())
-            .append(" @ KES ").append(h.getPricePerUnit()));
-        return sb.toString();
-    }
-
+    
     private String marketPricesResponse() {
         var prices = marketPriceService.getAllPrices();
-        if (prices.isEmpty()) return "END No market prices at the moment.";
+        if (prices.isEmpty())
+            return "END No market prices at the moment.";
         StringBuilder sb = new StringBuilder("END Market Prices:");
         prices.stream().limit(6).forEach(p -> sb.append("\n")
-            .append(p.getCropName()).append(": KES ")
-            .append(p.getPricePerKg()).append("/").append(p.getUnit()));
+                .append(p.getCropName()).append(": KES ")
+                .append(p.getPricePerKg()).append("/").append(p.getUnit()));
         return sb.toString();
     }
 
     private String helpResponse() {
         return "END KilimoChain Help:\n" +
-               "1. Register your profile\n" +
-               "2. View your profile\n" +
-               "3. List a harvest\n" +
-               "4. View your harvests\n" +
-               "5. See market prices\n\n" +
-               "Dial *384# to start.\n" +
-               "0 = go back  00 = main menu";
+                "1. Register your profile\n" +
+                "2. View your profile\n" +
+                "3. List a harvest\n" +
+                "4. View & manage harvests\n" +
+                "5. See market prices\n\n" +
+                "Dial *384# to start.\n" +
+                "0 = go back  00 = main menu";
     }
 
     // ── prompt builder ────────────────────────────────────────────────
@@ -343,13 +867,13 @@ public class UssdServiceImpl implements UssdService {
             case "REGISTER_1" -> "Enter Full Name:\n(letters only, e.g. John Mwangi)";
             case "REGISTER_2" -> "Enter County:\n(e.g. Nakuru, Kisumu, Meru)";
             case "REGISTER_3" -> "Enter Location:\n(e.g. Rongai Town)";
-            case "HARVEST_1"  -> "Enter Crop Name:\n(e.g. Maize, Tomatoes,\nAvocado, Sukuma Wiki)";
-            case "HARVEST_2"  -> "Enter Quantity:\n(numbers only, e.g. 110)";
-            case "HARVEST_3"  -> "Select Unit:\n1. KG\n2. BAGS\n3. TONS";
-            case "HARVEST_4"  -> "Enter bag weight in KG:\n(e.g. 90 for 90kg bag)";
-            case "HARVEST_5"  -> "Enter Price Per Unit (KES):\n(price per bag/kg/ton)";
-            case "HARVEST_6"  -> "Review summary above.";
-            default           -> "Select an option:";
+            case "HARVEST_1" -> "Enter Crop Name:\n(e.g. Maize, Tomatoes,\nAvocado, Sukuma Wiki)";
+            case "HARVEST_2" -> "Enter Quantity:\n(numbers only, e.g. 110)";
+            case "HARVEST_3" -> "Select Unit:\n1. KG\n2. BAGS\n3. TONS";
+            case "HARVEST_4" -> "Enter bag weight in KG:\n(e.g. 90 for 90kg bag)";
+            case "HARVEST_5" -> "Enter Price Per Unit (KES):\n(price per bag/kg/ton)";
+            case "HARVEST_6" -> "Review summary above.";
+            default -> "Select an option:";
         };
         return "CON " + text + "\n\n0. Back\n00. Main Menu";
     }
@@ -359,13 +883,13 @@ public class UssdServiceImpl implements UssdService {
             case "REGISTER_1" -> "Enter Full Name:";
             case "REGISTER_2" -> "Enter County:";
             case "REGISTER_3" -> "Enter Location:";
-            case "HARVEST_1"  -> "Enter Crop Name:";
-            case "HARVEST_2"  -> "Enter Quantity:";
-            case "HARVEST_3"  -> "Select Unit (1.KG 2.BAGS 3.TONS):";
-            case "HARVEST_4"  -> "Enter bag weight in KG:";
-            case "HARVEST_5"  -> "Enter Price Per Unit (KES):";
-            case "HARVEST_6"  -> "Enter 1 to confirm:";
-            default           -> "Try again:";
+            case "HARVEST_1" -> "Enter Crop Name:";
+            case "HARVEST_2" -> "Enter Quantity:";
+            case "HARVEST_3" -> "Select Unit (1.KG 2.BAGS 3.TONS):";
+            case "HARVEST_4" -> "Enter bag weight in KG:";
+            case "HARVEST_5" -> "Enter Price Per Unit (KES):";
+            case "HARVEST_6" -> "Enter 1 to confirm:";
+            default -> "Try again:";
         };
         return "CON " + message + "\n\n" + text + "\n\n0. Back\n00. Main Menu";
     }
@@ -374,61 +898,71 @@ public class UssdServiceImpl implements UssdService {
         return flow + "_" + step;
     }
 
-    /** Returns the effective kg weight of one unit for a HARVEST session. */
     private BigDecimal bagWeight(Session session, String unit) {
         return switch (unit.toUpperCase()) {
             case "BAGS" -> session.data.containsKey("bagWeight")
-                           ? new BigDecimal(session.data.get("bagWeight"))
-                           : BigDecimal.valueOf(90);
+                    ? new BigDecimal(session.data.get("bagWeight"))
+                    : BigDecimal.valueOf(90);
             case "TONS" -> BigDecimal.valueOf(1000);
-            default     -> BigDecimal.ONE; // KG
+            default -> BigDecimal.ONE;
         };
     }
 
-    /** Builds the conversion-summary confirmation screen shown before saving. */
     private String harvestConfirmation(Session session) {
-        String      crop  = session.data.get(dataKey("HARVEST", 1));
-        BigDecimal  qty   = new BigDecimal(session.data.get(dataKey("HARVEST", 2)));
-        String      unit  = session.data.get(dataKey("HARVEST", 3));
-        BigDecimal  price = new BigDecimal(session.data.getOrDefault(dataKey("HARVEST", 5), "0"));
-        BigDecimal  bagWt = bagWeight(session, unit);
+        String crop = session.data.get(dataKey("HARVEST", 1));
+        BigDecimal qty = new BigDecimal(session.data.get(dataKey("HARVEST", 2)));
+        String unit = session.data.get(dataKey("HARVEST", 3));
+        BigDecimal price = new BigDecimal(session.data.getOrDefault(dataKey("HARVEST", 5), "0"));
+        BigDecimal bagWt = bagWeight(session, unit);
 
-        BigDecimal qtyKg   = toQuantityKg(qty, unit, bagWt);
+        BigDecimal qtyKg = toQuantityKg(qty, unit, bagWt);
         BigDecimal qtyTons = qtyKg.divide(BigDecimal.valueOf(1000), 2, java.math.RoundingMode.HALF_UP);
-        BigDecimal bags    = "BAGS".equals(unit) ? qty
-                             : qtyKg.divide(bagWt, 0, java.math.RoundingMode.HALF_UP);
+        BigDecimal bags = "BAGS".equals(unit) ? qty
+                : qtyKg.divide(bagWt, 0, java.math.RoundingMode.HALF_UP);
         BigDecimal priceKg = toPricePerKg(price, unit, bagWt);
 
         String unitLabel = "BAGS".equals(unit)
-            ? "BAGS (" + bagWt.stripTrailingZeros().toPlainString() + "kg ea)"
-            : unit;
+                ? "BAGS (" + bagWt.stripTrailingZeros().toPlainString() + "kg ea)"
+                : unit;
 
         return "CON " + crop + ": " + qty.stripTrailingZeros().toPlainString() + " " + unitLabel + "\n" +
-               "= " + qtyKg.stripTrailingZeros().toPlainString() + " KG" +
-               " / " + qtyTons.toPlainString() + " Tonnes" +
-               (!"BAGS".equals(unit)
-                   ? "\n= " + bags.toPlainString() + " bags (" + bagWt.stripTrailingZeros().toPlainString() + "kg ea)"
-                   : "") + "\n" +
-               "@ KES " + price.stripTrailingZeros().toPlainString() + "/" + unit + "\n" +
-               "= KES " + priceKg.toPlainString() + "/KG\n\n" +
-               "1. Confirm & Save\n0. Back\n00. Main Menu";
+                "= " + qtyKg.stripTrailingZeros().toPlainString() + " KG" +
+                " / " + qtyTons.toPlainString() + " Tonnes" +
+                (!"BAGS".equals(unit)
+                        ? "\n= " + bags.toPlainString() + " bags (" + bagWt.stripTrailingZeros().toPlainString()
+                                + "kg ea)"
+                        : "")
+                + "\n" +
+                "@ KES " + price.stripTrailingZeros().toPlainString() + "/" + unit + "\n" +
+                "= KES " + priceKg.toPlainString() + "/KG\n\n" +
+                "1. Confirm & Save\n0. Back\n00. Main Menu";
     }
 
-    /** Normalize to price-per-kg for market comparison. bagWeightKg is used when unit=BAGS. */
     private BigDecimal toPricePerKg(BigDecimal pricePerUnit, String unit, BigDecimal bagWeightKg) {
         return switch (unit.toUpperCase()) {
             case "BAGS" -> pricePerUnit.divide(bagWeightKg, 2, java.math.RoundingMode.HALF_UP);
             case "TONS" -> pricePerUnit.divide(BigDecimal.valueOf(1000), 2, java.math.RoundingMode.HALF_UP);
-            default     -> pricePerUnit;
+            default -> pricePerUnit;
         };
     }
 
-    /** Normalize quantity to kilograms. bagWeightKg is used when unit=BAGS. */
     private BigDecimal toQuantityKg(BigDecimal quantity, String unit, BigDecimal bagWeightKg) {
         return switch (unit.toUpperCase()) {
             case "BAGS" -> quantity.multiply(bagWeightKg);
             case "TONS" -> quantity.multiply(BigDecimal.valueOf(1000));
-            default     -> quantity;
+            default -> quantity;
+        };
+    }
+
+    private BigDecimal deriveEffectiveBagWeight(Harvest harvest) {
+        return switch (harvest.getUnit().toUpperCase()) {
+            case "KG" -> BigDecimal.ONE;
+            case "TONS" -> BigDecimal.valueOf(1000);
+            default -> {
+                if (harvest.getQuantityKg() != null && harvest.getQuantity().compareTo(BigDecimal.ZERO) != 0)
+                    yield harvest.getQuantityKg().divide(harvest.getQuantity(), 2, java.math.RoundingMode.HALF_UP);
+                yield BigDecimal.valueOf(90);
+            }
         };
     }
 
@@ -436,16 +970,21 @@ public class UssdServiceImpl implements UssdService {
 
     private String validateName(String v) {
         v = v.trim();
-        if (v.isEmpty())               return "Name cannot be empty.";
-        if (v.length() < 2)            return "Name is too short (min 2 chars).";
-        if (v.length() > 50)           return "Name is too long (max 50 chars).";
-        if (!v.matches("[a-zA-Z ]+"))  return "Name must contain letters only.";
+        if (v.isEmpty())
+            return "Name cannot be empty.";
+        if (v.length() < 2)
+            return "Name is too short (min 2 chars).";
+        if (v.length() > 50)
+            return "Name is too long (max 50 chars).";
+        if (!v.matches("[a-zA-Z ]+"))
+            return "Name must contain letters only.";
         return null;
     }
 
     private String validateCounty(String v) {
         v = v.trim();
-        if (v.isEmpty()) return "County cannot be empty.";
+        if (v.isEmpty())
+            return "County cannot be empty.";
         if (!KENYAN_COUNTIES.contains(v.toLowerCase()))
             return "Invalid county. Enter a valid\nKenyan county name.";
         return null;
@@ -453,64 +992,64 @@ public class UssdServiceImpl implements UssdService {
 
     private String validateLocation(String v) {
         v = v.trim();
-        if (v.isEmpty())     return "Location cannot be empty.";
-        if (v.length() < 2)  return "Location is too short (min 2 chars).";
-        if (v.length() > 100) return "Location is too long (max 100 chars).";
+        if (v.isEmpty())
+            return "Location cannot be empty.";
+        if (v.length() < 2)
+            return "Location is too short (min 2 chars).";
+        if (v.length() > 100)
+            return "Location is too long (max 100 chars).";
         return null;
     }
 
     private String validateCropName(String v) {
         v = v.trim();
-        if (v.isEmpty())                     return "Crop name cannot be empty.";
-        if (v.length() < 2)                  return "Name too short (min 2 chars).";
-        if (v.length() > 60)                 return "Name too long (max 60 chars).";
-        // Must contain at least one letter — rejects pure numbers or special-char strings
-        if (!v.matches(".*[a-zA-Z].*"))      return "Name must include at least one letter.";
+        if (v.isEmpty())
+            return "Crop name cannot be empty.";
+        if (v.length() < 2)
+            return "Name too short (min 2 chars).";
+        if (v.length() > 60)
+            return "Name too long (max 60 chars).";
+        if (!v.matches(".*[a-zA-Z].*"))
+            return "Name must include at least one letter.";
         return null;
     }
 
-    /**
-     * Strips currency labels, unit suffixes, commas and spaces from a numeric input so
-     * farmers can type naturally — "7000/bag", "KES 7,000", "90kg", "1 500" all become
-     * the plain number the system needs.
-     */
     private String cleanNumeric(String v) {
-        if (v == null) return "";
+        if (v == null)
+            return "";
         String s = v.trim()
-            // remove commas used as thousands separators
-            .replaceAll(",", "")
-            // remove currency prefixes / suffixes (case-insensitive)
-            .replaceAll("(?i)(kes|ksh|sh\\.?)", "")
-            // remove unit suffixes that may follow the number
-            .replaceAll("(?i)(/bag[s]?|/kg[s]?|/ton[s]?|bags?|kg[s]?|ton[s]?)", "")
-            .replaceAll("\\s+", "")
-            .trim();
-        // keep only the numeric portion (digits + at most one decimal point)
+                .replaceAll(",", "")
+                .replaceAll("(?i)(kes|ksh|sh\\.?)", "")
+                .replaceAll("(?i)(/bag[s]?|/kg[s]?|/ton[s]?|bags?|kg[s]?|ton[s]?)", "")
+                .replaceAll("\\s+", "")
+                .trim();
         s = s.replaceAll("[^0-9.]", "");
         int dot = s.indexOf('.');
-        if (dot >= 0) s = s.substring(0, dot + 1) + s.substring(dot + 1).replace(".", "");
+        if (dot >= 0)
+            s = s.substring(0, dot + 1) + s.substring(dot + 1).replace(".", "");
         return s;
     }
 
     private String validateQuantity(String v) {
         try {
             double qty = Double.parseDouble(v);
-            if (qty <= 0)       return "Quantity must be greater than 0.";
-            if (qty > 999_999)  return "Quantity is too large.";
+            if (qty <= 0)
+                return "Quantity must be greater than 0.";
+            if (qty > 999_999)
+                return "Quantity is too large.";
             return null;
         } catch (NumberFormatException e) {
             return "Enter a number (e.g. 110).";
         }
     }
 
-    /** Maps natural-language unit variants (and menu numbers 1/2/3) to canonical KG/BAGS/TONS. */
     private String normalizeUnit(String v) {
         String s = v == null ? "" : v.trim();
         return switch (s) {
             case "1" -> "KG";
             case "2" -> "BAGS";
             case "3" -> "TONS";
-            default  -> {
+            default -> {
                 String upper = s.toUpperCase().replaceAll("[^A-Z]", "");
                 yield switch (upper) {
                     case "KG", "KGS", "KILOGRAM", "KILOGRAMS" -> "KG";
@@ -531,8 +1070,10 @@ public class UssdServiceImpl implements UssdService {
     private String validateBagWeight(String v) {
         try {
             double w = Double.parseDouble(v);
-            if (w <= 0)    return "Bag weight must be greater than 0.";
-            if (w > 1000)  return "Bag weight too large (max 1000 kg).";
+            if (w <= 0)
+                return "Bag weight must be greater than 0.";
+            if (w > 1000)
+                return "Bag weight too large (max 1000 kg).";
             return null;
         } catch (NumberFormatException e) {
             return "Enter a number (e.g. 90 for 90kg bag).";
@@ -542,8 +1083,10 @@ public class UssdServiceImpl implements UssdService {
     private String validatePrice(String v) {
         try {
             double price = Double.parseDouble(v);
-            if (price <= 0)      return "Price must be greater than 0.";
-            if (price > 999_999) return "Price is too large.";
+            if (price <= 0)
+                return "Price must be greater than 0.";
+            if (price > 999_999)
+                return "Price is too large.";
             return null;
         } catch (NumberFormatException e) {
             return "Enter a number (e.g. 7000).";
