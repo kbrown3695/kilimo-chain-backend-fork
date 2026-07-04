@@ -34,7 +34,7 @@ public class SecurityConfig {
     private AuthorizationManager<RequestAuthorizationContext> ussdIpPolicy() {
         return (authentication, context) -> {
             List<IpAddressMatcher> matchers = Arrays.stream(ussdAllowedIpsRaw.split(","))
-                    .map(String::trim)
+                    .map(s -> s.trim())
                     .map(IpAddressMatcher::new)
                     .toList();
             boolean allowed = matchers.stream().anyMatch(m -> m.matches(context.getRequest()));

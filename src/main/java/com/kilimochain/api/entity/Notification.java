@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Builder.Default;
 import java.time.LocalDateTime;
 
 @Entity
@@ -37,14 +38,17 @@ public class Notification {
     private String relatedTransactionId;
 
     @Column(nullable = false)
+    @Default
     private Boolean isRead = false;
 
     @Column(nullable = false)
+    @Default
     private String deliveryStatus = "PENDING";
 
     private String smsReference;
 
     @Column(updatable = false)
+    @Default
     private LocalDateTime createdAt = LocalDateTime.now();
 
     private LocalDateTime readAt;

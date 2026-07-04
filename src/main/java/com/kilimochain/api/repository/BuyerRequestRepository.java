@@ -4,11 +4,8 @@ import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.enums.BuyerRequestStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
-
 import java.util.List;
 
-@Repository
 public interface BuyerRequestRepository extends JpaRepository<BuyerRequest, Long> {
     List<BuyerRequest> findByBuyerId(Long buyerId);
 

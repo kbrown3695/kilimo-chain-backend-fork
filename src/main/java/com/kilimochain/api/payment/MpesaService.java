@@ -63,10 +63,14 @@ public class MpesaService {
         headers.set("Authorization", "Basic " + credentials);
 
         HttpEntity<Void> entity = new HttpEntity<>(headers);
-        ResponseEntity<Map> response = restTemplate.exchange(
-                authUrl, HttpMethod.GET, entity, Map.class);
+        ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+                authUrl, HttpMethod.GET, entity, (Class<Map<String, Object>>) (Class<?>) Map.class);
 
-        String token = (String) response.getBody().get("access_token");
+        Map<String, Object> body = response.getBody();
+        if (body == null) {
+            throw new RuntimeException("Failed to get access token: empty response");
+        }
+        String token = (String) body.get("access_token");
         log.info("M-Pesa access token retrieved");
         return token;
     }
@@ -101,11 +105,16 @@ public class MpesaService {
         body.put("TransactionDesc", "Payment for harvest");
 
         HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, headers);
-        ResponseEntity<Map> response = restTemplate.exchange(
-                stkUrl, HttpMethod.POST, entity, Map.class);
+        ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+                stkUrl, HttpMethod.POST, entity, (Class<Map<String, Object>>) (Class<?>) Map.class);
+
+        Map<String, Object> responseBody = response.getBody();
+        if (responseBody == null) {
+            throw new RuntimeException("Failed to initiate STK push: empty response");
+        }
 
         // Store CheckoutRequestID so we can match the callback later
-        String checkoutRequestId = (String) response.getBody().get("CheckoutRequestID");
+        String checkoutRequestId = (String) responseBody.get("CheckoutRequestID");
 
         Transaction tx = new Transaction();
         tx.setBuyerRequest(request);
@@ -116,7 +125,7 @@ public class MpesaService {
 
         log.info("STK Push initiated for buyerRequest: {} phone: {} checkoutId: {}",
                 buyerRequestId, phoneNumber, checkoutRequestId);
-        return response.getBody();
+        return responseBody;
     }
 
     @Transactional

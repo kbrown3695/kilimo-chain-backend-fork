@@ -4,13 +4,10 @@ import com.kilimochain.api.entity.Transaction;
 import com.kilimochain.api.enums.TransactionStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-@Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     Optional<Transaction> findByMpesaReference(String mpesaReference);
 
