@@ -13,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.Set;
 
 @Service
@@ -378,10 +377,16 @@ public class UssdServiceImpl implements UssdService {
     // ── MY HARVESTS flow ─────────────────────────────────────────────
 
     private String myHarvestsList(Session session, String msisdn) {
-        if (msisdn == null && session != null) {
+        if (msisdn == null) {
+            if (session == null) {
+                return "END Session expired. Please dial *384# again.";
+            }
             msisdn = session.data.get("farmerPhone");
         }
         if (msisdn == null) {
+            return "END Session expired. Please dial *384# again.";
+        }
+        if (session == null) {
             return "END Session expired. Please dial *384# again.";
         }
 
