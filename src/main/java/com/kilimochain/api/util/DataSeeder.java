@@ -10,6 +10,7 @@ import com.kilimochain.api.repository.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
@@ -51,7 +52,6 @@ public class DataSeeder implements CommandLineRunner {
 
   @Override
   public void run(String... args) throws Exception {
-    // Check if data already exists
     if (farmerRepository.count() > 0) {
       System.out.println("✓ Database already seeded. Skipping data insertion.");
       return;
@@ -110,7 +110,7 @@ public class DataSeeder implements CommandLineRunner {
       buyer.setPassword(passwordEncoder.encode("Password@123"));
       buyer.setPhoneNumber(data[2]);
       buyer.setCompanyName(data[0]);
-      buyer.setLocation(data[3]);
+      buyer.setCounty(data[3]);
       buyer.setStatus(BuyerStatus.ACTIVE);
       buyer.setRegisteredAt(LocalDateTime.now().minusDays(5));
       buyerRepository.save(buyer);
@@ -123,7 +123,8 @@ public class DataSeeder implements CommandLineRunner {
     admin.setName("Admin User");
     admin.setEmail("admin@kilimo-chain.com");
     admin.setPassword(passwordEncoder.encode("Admin@123"));
-    admin.setRole(Role.ADMIN);
+    admin.setCooperativeName("Kilimo-Chain");
+    admin.setRole(Admin.AdminRole.COOPERATIVE_MANAGER);
     adminRepository.save(admin);
 
     System.out.println("✓ Seeded 1 admin");
@@ -172,7 +173,7 @@ public class DataSeeder implements CommandLineRunner {
         harvest.setPricePerUnit(new BigDecimal(50 + (j * 20)));
         harvest.setPricePerKg(new BigDecimal(50 + (j * 20)));
         harvest.setCounty(farmer.getCounty());
-        harvest.setHarvestDate(LocalDateTime.now().minusDays(j));
+        harvest.setHarvestDate(LocalDate.now().minusDays(j));
         harvest.setStatus(j == 0 ? HarvestStatus.AVAILABLE : (j == 1 ? HarvestStatus.REQUESTED : HarvestStatus.SOLD));
         harvest.setListedAt(LocalDateTime.now().minusDays(j * 5));
         harvestRepository.save(harvest);
@@ -235,9 +236,9 @@ public class DataSeeder implements CommandLineRunner {
       SmsLog log = new SmsLog();
       log.setPhoneNumber("0712345678");
       log.setDirection(i % 2 == 0 ? SmsDirection.INBOUND : SmsDirection.OUTBOUND);
-      log.setMessage(messages[i % messages.length]);
+      log.setMessageContent(messages[i % messages.length]);
       log.setStatus(SmsStatus.DELIVERED);
-      log.setTimestamp(LocalDateTime.now().minusHours(i));
+      log.setSentAt(LocalDateTime.now().minusHours(i));
       smsLogRepository.save(log);
       count++;
     }
@@ -254,7 +255,7 @@ public class DataSeeder implements CommandLineRunner {
       notification.setType(NotificationType.LOW_STOCK);
       notification.setMessage("Your MAIZE stock is running low. List more harvests to increase sales.");
       notification.setIsRead(false);
-      notification.setDeliveryStatus(SmsStatus.DELIVERED);
+      notification.setDeliveryStatus("DELIVERED");
       notification.setCreatedAt(LocalDateTime.now().minusDays(i));
       notificationRepository.save(notification);
       count++;
