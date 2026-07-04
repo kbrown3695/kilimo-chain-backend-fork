@@ -27,6 +27,11 @@ public class TiaraNotificationService {
 
     public void sendSms(String phone, String message) {
         try {
+            if (smsUrl == null || apiKey == null || shortcode == null) {
+                log.warn("Tiara configuration incomplete. SMS not sent to {}", phone);
+                return;
+            }
+
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
             headers.set("api-key", apiKey);
