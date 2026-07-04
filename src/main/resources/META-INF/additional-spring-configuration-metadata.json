@@ -1,0 +1,9 @@
+{
+  "properties": [
+    {
+      "name": "ussd.allowed-ips",
+      "type": "java.lang.String",
+      "description": "Comma-separated list of IP addresses or CIDR ranges permitted to call the /ussd endpoint. Use localhost values for dev; replace with carrier gateway IPs in production."
+    }
+  ]
+}

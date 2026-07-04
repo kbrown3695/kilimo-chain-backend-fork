@@ -1,7 +1,7 @@
 package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.Buyer;
-import com.kilimochain.api.entity.Buyer.BuyerStatus;
+import com.kilimochain.api.enums.BuyerStatus;
 import com.kilimochain.api.repository.BuyerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

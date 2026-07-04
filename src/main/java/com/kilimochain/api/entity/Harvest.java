@@ -1,5 +1,6 @@
 package com.kilimochain.api.entity;
 
+import com.kilimochain.api.enums.HarvestStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -55,8 +56,4 @@ public class Harvest {
 
     @Column(updatable = false)
     private LocalDateTime listedAt = LocalDateTime.now();
-
-    public enum HarvestStatus {
-        AVAILABLE, REQUESTED, RESERVED, SOLD, EXPIRED
-    }
 }

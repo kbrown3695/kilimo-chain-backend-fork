@@ -2,7 +2,7 @@ package com.kilimochain.api.payment;
 
 import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.entity.Transaction;
-import com.kilimochain.api.entity.Transaction.TransactionStatus;
+import com.kilimochain.api.enums.TransactionStatus;
 import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.TransactionRepository;
 import com.kilimochain.api.service.TiaraNotificationService;

@@ -1,7 +1,7 @@
 package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.Farmer;
-import com.kilimochain.api.entity.Farmer.FarmerStatus;
+import com.kilimochain.api.enums.FarmerStatus;
 import com.kilimochain.api.repository.FarmerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

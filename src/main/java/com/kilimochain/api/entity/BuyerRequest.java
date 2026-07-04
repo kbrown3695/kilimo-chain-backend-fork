@@ -1,5 +1,6 @@
 package com.kilimochain.api.entity;
 
+import com.kilimochain.api.enums.BuyerRequestStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -34,7 +35,7 @@ public class BuyerRequest {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private RequestStatus status = RequestStatus.PENDING;
+    private BuyerRequestStatus status = BuyerRequestStatus.PENDING;
 
     @Column(updatable = false)
     private LocalDateTime requestedAt = LocalDateTime.now();
@@ -44,9 +45,5 @@ public class BuyerRequest {
     @PreUpdate
     public void preUpdate() {
         this.updatedAt = LocalDateTime.now();
-    }
-
-    public enum RequestStatus {
-        PENDING, PAID, CANCELLED, EXPIRED
     }
 }   

@@ -1,7 +1,7 @@
 package com.kilimochain.api.repository;
 
 import com.kilimochain.api.entity.Harvest;
-import com.kilimochain.api.entity.Harvest.HarvestStatus;
+import com.kilimochain.api.enums.HarvestStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

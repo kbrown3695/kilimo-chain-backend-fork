@@ -1,7 +1,7 @@
 package com.kilimochain.api.repository;
 
 import com.kilimochain.api.entity.Transaction;
-import com.kilimochain.api.entity.Transaction.TransactionStatus;
+import com.kilimochain.api.enums.TransactionStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

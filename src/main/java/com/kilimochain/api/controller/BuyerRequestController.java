@@ -1,7 +1,7 @@
 package com.kilimochain.api.controller;
 
 import com.kilimochain.api.entity.BuyerRequest;
-import com.kilimochain.api.entity.BuyerRequest.RequestStatus;
+import com.kilimochain.api.enums.BuyerRequestStatus;
 import com.kilimochain.api.service.BuyerRequestService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +37,7 @@ public class BuyerRequestController {
     }
 
     @GetMapping("/status/{status}")
-    public ResponseEntity<List<BuyerRequest>> getByStatus(@PathVariable RequestStatus status) {
+    public ResponseEntity<List<BuyerRequest>> getByStatus(@PathVariable BuyerRequestStatus status) {
         log.info("GET /api/buyer-requests/status/{}", status);
         return ResponseEntity.ok(buyerRequestService.getRequestsByStatus(status));
     }

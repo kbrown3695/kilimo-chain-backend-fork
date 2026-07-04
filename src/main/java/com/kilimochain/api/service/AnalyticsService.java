@@ -1,8 +1,8 @@
 package com.kilimochain.api.service;
 
-import com.kilimochain.api.entity.BuyerRequest.RequestStatus;
-import com.kilimochain.api.entity.SmsLog.SmsDirection;
-import com.kilimochain.api.entity.Transaction.TransactionStatus;
+import com.kilimochain.api.enums.BuyerRequestStatus;
+import com.kilimochain.api.enums.SmsDirection;
+import com.kilimochain.api.enums.TransactionStatus;
 import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.BuyerRepository;
 import com.kilimochain.api.repository.FarmerRepository;
@@ -35,8 +35,8 @@ public class AnalyticsService {
         summary.put("totalHarvests", harvestRepository.count());
         summary.put("availableHarvests", harvestRepository.countByStatus("AVAILABLE"));
         summary.put("totalBuyerRequests", buyerRequestRepository.count());
-        summary.put("pendingRequests", buyerRequestRepository.countByStatus(RequestStatus.PENDING));
-        summary.put("paidRequests", buyerRequestRepository.countByStatus(RequestStatus.PAID));
+        summary.put("pendingRequests", buyerRequestRepository.countByStatus(BuyerRequestStatus.PENDING));
+        summary.put("paidRequests", buyerRequestRepository.countByStatus(BuyerRequestStatus.PAID));
         summary.put("totalTransactions", transactionRepository.count());
         summary.put("completedTransactions", transactionRepository.countByStatus(TransactionStatus.COMPLETED));
         summary.put("totalRevenue", transactionRepository.sumCompletedAmount());

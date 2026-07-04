@@ -1,7 +1,7 @@
 package com.kilimochain.api.repository;
 
 import com.kilimochain.api.entity.SmsLog;
-import com.kilimochain.api.entity.SmsLog.SmsDirection;
+import com.kilimochain.api.enums.SmsDirection;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

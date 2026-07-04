@@ -1,7 +1,7 @@
 package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.Harvest;
-import com.kilimochain.api.entity.Harvest.HarvestStatus;
+import com.kilimochain.api.enums.HarvestStatus;
 import com.kilimochain.api.repository.HarvestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

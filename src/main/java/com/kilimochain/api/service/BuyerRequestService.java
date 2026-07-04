@@ -1,8 +1,8 @@
 package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.BuyerRequest;
-import com.kilimochain.api.entity.BuyerRequest.RequestStatus;
-import com.kilimochain.api.entity.Harvest.HarvestStatus;
+import com.kilimochain.api.enums.BuyerRequestStatus;
+import com.kilimochain.api.enums.HarvestStatus;
 import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.HarvestRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class BuyerRequestService {
 
         // Prevent duplicate pending requests
         if (buyerRequestRepository.existsByBuyerIdAndHarvestIdAndStatus(
-                buyerId, harvestId, RequestStatus.PENDING)) {
+                buyerId, harvestId, BuyerRequestStatus.PENDING)) {
             throw new RuntimeException("You already have a pending request for this harvest");
         }
 
@@ -44,7 +44,7 @@ public class BuyerRequestService {
         BigDecimal total = harvest.getPricePerUnit()
                 .multiply(request.getQuantityRequested());
         request.setTotalAmount(total);
-        request.setStatus(RequestStatus.PENDING);
+        request.setStatus(BuyerRequestStatus.PENDING);
 
         // Mark harvest as REQUESTED
         harvest.setStatus(HarvestStatus.REQUESTED);
@@ -62,7 +62,7 @@ public class BuyerRequestService {
         return buyerRequestRepository.findByHarvestId(harvestId);
     }
 
-    public List<BuyerRequest> getRequestsByStatus(RequestStatus status) {
+    public List<BuyerRequest> getRequestsByStatus(BuyerRequestStatus status) {
         return buyerRequestRepository.findByStatus(status);
     }
 
@@ -73,7 +73,7 @@ public class BuyerRequestService {
     @Transactional
     public BuyerRequest cancelRequest(Long id) {
         return buyerRequestRepository.findById(id).map(req -> {
-            req.setStatus(RequestStatus.CANCELLED);
+            req.setStatus(BuyerRequestStatus.CANCELLED);
 
             // Release harvest back to AVAILABLE
             var harvest = req.getHarvest();
@@ -88,7 +88,7 @@ public class BuyerRequestService {
     @Transactional
     public BuyerRequest markAsPaid(Long id) {
         return buyerRequestRepository.findById(id).map(req -> {
-            req.setStatus(RequestStatus.PAID);
+            req.setStatus(BuyerRequestStatus.PAID);
 
             // Mark harvest as SOLD
             var harvest = req.getHarvest();

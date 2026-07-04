@@ -1,5 +1,6 @@
 package com.kilimochain.api.entity;
 
+import com.kilimochain.api.enums.TransactionStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -36,8 +37,4 @@ public class Transaction {
     private LocalDateTime initiatedAt = LocalDateTime.now();
 
     private LocalDateTime completedAt;
-
-    public enum TransactionStatus {
-        PENDING, COMPLETED, FAILED, REFUNDED
-    }
 }

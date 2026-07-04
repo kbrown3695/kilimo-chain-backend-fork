@@ -1,5 +1,7 @@
 package com.kilimochain.api.entity;
 
+import com.kilimochain.api.enums.SmsDirection;
+import com.kilimochain.api.enums.SmsStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -35,12 +37,4 @@ public class SmsLog {
 
     @Column(updatable = false)
     private LocalDateTime sentAt = LocalDateTime.now();
-
-    public enum SmsDirection {
-        INBOUND, OUTBOUND
-    }
-
-    public enum SmsStatus {
-        SENT, DELIVERED, FAILED
-    }
 }

@@ -3,8 +3,9 @@ package com.kilimochain.api.service;
 import com.kilimochain.api.entity.Farmer;
 import com.kilimochain.api.entity.Harvest;
 import com.kilimochain.api.entity.SmsLog;
-import com.kilimochain.api.entity.SmsLog.SmsDirection;
-import com.kilimochain.api.entity.SmsLog.SmsStatus;
+import com.kilimochain.api.enums.SmsDirection;
+import com.kilimochain.api.enums.SmsStatus;
+import com.kilimochain.api.enums.HarvestStatus;
 import com.kilimochain.api.repository.SmsLogRepository;
 import com.kilimochain.api.service.UssdSessionStore.Session;
 import lombok.RequiredArgsConstructor;
@@ -399,19 +400,19 @@ public class UssdServiceImpl implements UssdService {
         session.data.put("harvestCount", String.valueOf(harvests.size()));
 
         StringBuilder sb = new StringBuilder("CON Select harvest:\n");
-        int idx = 1;
-        for (Harvest h : harvests) {
-            sb.append(idx).append(". ").append(h.getCropName())
+        int limit = Math.min(harvests.size(), 4);
+        for (int i = 0; i < limit; i++) {
+            Harvest h = harvests.get(i);
+            int idx = i + 1;
+            sb.append(idx).append(". ").append(truncate(h.getCropName(), 10))
                     .append(": ").append(h.getQuantity().stripTrailingZeros().toPlainString())
                     .append(" ").append(h.getUnit())
-                    .append(" @ KES ").append(h.getPricePerUnit().stripTrailingZeros().toPlainString())
+                    .append(" @").append(h.getPricePerUnit().stripTrailingZeros().toPlainString())
                     .append("\n");
             session.data.put("harvest_" + idx, String.valueOf(h.getId()));
-            idx++;
         }
-        sb.append("\nSelect number to manage harvest\n")
-                .append("0. Back\n")
-                .append("00. Main Menu");
+        session.data.put("harvestCount", String.valueOf(limit));
+        sb.append("0. Back  00. Menu");
 
         return sb.toString();
     }
@@ -772,7 +773,7 @@ public class UssdServiceImpl implements UssdService {
                     String price = harvest.getPricePerUnit().stripTrailingZeros().toPlainString();
                     String county = harvest.getCounty();
 
-                    harvestService.updateHarvestStatus(harvestId, Harvest.HarvestStatus.EXPIRED);
+                    harvestService.updateHarvestStatus(harvestId, HarvestStatus.EXPIRED);
 
                     // Send SMS to farmer
                     try {
@@ -843,8 +844,8 @@ public class UssdServiceImpl implements UssdService {
         if (prices.isEmpty())
             return "END No market prices at the moment.";
         StringBuilder sb = new StringBuilder("END Market Prices:");
-        prices.stream().limit(6).forEach(p -> sb.append("\n")
-                .append(p.getCropName()).append(": KES ")
+        prices.stream().limit(5).forEach(p -> sb.append("\n")
+                .append(truncate(p.getCropName(), 12)).append(": KES ")
                 .append(p.getPricePerKg()).append("/").append(p.getUnit()));
         return sb.toString();
     }
@@ -1091,6 +1092,11 @@ public class UssdServiceImpl implements UssdService {
         } catch (NumberFormatException e) {
             return "Enter a number (e.g. 7000).";
         }
+    }
+
+    private String truncate(String s, int max) {
+        if (s == null) return "";
+        return s.length() <= max ? s : s.substring(0, max);
     }
 
     // ── log ──────────────────────────────────────────────────────────

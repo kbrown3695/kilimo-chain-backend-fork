@@ -1,5 +1,6 @@
 package com.kilimochain.api.entity;
 
+import com.kilimochain.api.enums.FarmerStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -29,14 +30,16 @@ public class Farmer {
     @Column(nullable = false)
     private String location;
 
+    @Column
+    private String mainCrop;
+
+    @Column(nullable = false)
+    private Boolean isVerified = false;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private FarmerStatus status = FarmerStatus.ACTIVE;
 
     @Column(updatable = false)
     private LocalDateTime registeredAt = LocalDateTime.now();
-
-    public enum FarmerStatus {
-        ACTIVE, INACTIVE, SUSPENDED
-    }
 }

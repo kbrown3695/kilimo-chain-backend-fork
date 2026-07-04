@@ -2,16 +2,24 @@ package com.kilimochain.api.config;
 
 import com.kilimochain.api.security.JwtFilter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.util.matcher.IpAddressMatcher;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -19,6 +27,20 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtFilter jwtFilter;
+
+    @Value("${ussd.allowed-ips}")
+    private String ussdAllowedIpsRaw;
+
+    private AuthorizationManager<RequestAuthorizationContext> ussdIpPolicy() {
+        return (authentication, context) -> {
+            List<IpAddressMatcher> matchers = Arrays.stream(ussdAllowedIpsRaw.split(","))
+                    .map(String::trim)
+                    .map(IpAddressMatcher::new)
+                    .toList();
+            boolean allowed = matchers.stream().anyMatch(m -> m.matches(context.getRequest()));
+            return new AuthorizationDecision(allowed);
+        };
+    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -30,7 +52,7 @@ public class SecurityConfig {
 
                         // ── Fully public ──────────────────────────────
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/ussd/**").permitAll()
+                        .requestMatchers("/ussd/**").access(ussdIpPolicy())
                         .requestMatchers("/api/mpesa/callback").permitAll()
                         .requestMatchers("/api/admin/login").permitAll()
                         .requestMatchers("/api/admin/register").permitAll()

@@ -1,5 +1,6 @@
 package com.kilimochain.api.entity;
 
+import com.kilimochain.api.enums.BuyerStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -41,8 +42,4 @@ public class Buyer {
 
     @Column(updatable = false)
     private LocalDateTime registeredAt = LocalDateTime.now();
-
-    public enum BuyerStatus {
-        ACTIVE, INACTIVE, SUSPENDED
-    }
 }
