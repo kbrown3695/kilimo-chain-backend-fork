@@ -32,14 +32,15 @@ build/
 ### VS Code ###
 .vscode/
 
- ###Ignore sensitive config files ###
-  /application.properties
-  /application-*.properties
-  /application-*.yml
-  /application-*.yaml
+### Sensitive config files ###
+application.properties
+application-*.properties
+application-*.yml
+application-*.yaml
 
-#### Ignore log files ###
-  *.log
-  *.out
-  *.err
-  logs/
+### Log files ###
+*.log
+*.out
+*.err
+logs/
+*.gz
