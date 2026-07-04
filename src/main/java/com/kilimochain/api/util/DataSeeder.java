@@ -147,6 +147,7 @@ public class DataSeeder implements CommandLineRunner {
         price.setCropName(crops[i]);
         price.setPricePerKg(prices[i]);
         price.setCounty(county);
+        price.setUnit("KG");
         price.setUpdatedAt(LocalDateTime.now());
         marketPriceRepository.save(price);
       }
