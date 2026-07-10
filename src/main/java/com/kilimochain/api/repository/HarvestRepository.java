@@ -17,7 +17,7 @@ public interface HarvestRepository extends JpaRepository<Harvest, Long> {
 
     List<Harvest> findByFarmerId(Long farmerId);
 
-    long countByStatus(String status);
+    long countByStatus(HarvestStatus status);
 
     @Query("SELECT h.county, COUNT(h) FROM Harvest h WHERE h.status = 'AVAILABLE' GROUP BY h.county ORDER BY COUNT(h) DESC")
     List<Object[]> countAvailableByCounty();
