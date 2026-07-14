@@ -3,6 +3,8 @@ package com.kilimochain.api.payment;
 import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.entity.Transaction;
 import com.kilimochain.api.enums.TransactionStatus;
+import com.kilimochain.api.exception.InvalidRequestException;
+import com.kilimochain.api.exception.ResourceNotFoundException;
 import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.TransactionRepository;
 import com.kilimochain.api.service.TiaraNotificationService;
@@ -13,6 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
@@ -56,76 +59,86 @@ public class MpesaService {
     private String stkUrl;
 
     public String getAccessToken() {
-        String credentials = Base64.getEncoder()
-                .encodeToString((consumerKey + ":" + consumerSecret).getBytes());
+        try {
+            String credentials = Base64.getEncoder()
+                    .encodeToString((consumerKey + ":" + consumerSecret).getBytes());
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("Authorization", "Basic " + credentials);
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Basic " + credentials);
 
-        HttpEntity<Void> entity = new HttpEntity<>(headers);
-        ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
-                authUrl, HttpMethod.GET, entity, (Class<Map<String, Object>>) (Class<?>) Map.class);
+            HttpEntity<Void> entity = new HttpEntity<>(headers);
+            ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+                    authUrl, HttpMethod.GET, entity, (Class<Map<String, Object>>) (Class<?>) Map.class);
 
-        Map<String, Object> body = response.getBody();
-        if (body == null) {
-            throw new RuntimeException("Failed to get access token: empty response");
+            Map<String, Object> body = response.getBody();
+            if (body == null) {
+                throw new InvalidRequestException("Failed to get M-Pesa access token: empty response");
+            }
+            String token = (String) body.get("access_token");
+            log.info("M-Pesa access token retrieved");
+            return token;
+        } catch (RestClientException e) {
+            log.error("M-Pesa authentication failed: {}", e.getMessage());
+            throw new InvalidRequestException("Failed to authenticate with M-Pesa API: " + e.getMessage());
         }
-        String token = (String) body.get("access_token");
-        log.info("M-Pesa access token retrieved");
-        return token;
     }
 
     @Transactional
     public Map<String, Object> initiateStk(Long buyerRequestId, String phoneNumber) {
         BuyerRequest request = buyerRequestRepository.findById(buyerRequestId)
-                .orElseThrow(() -> new RuntimeException("BuyerRequest not found: " + buyerRequestId));
+                .orElseThrow(() -> new ResourceNotFoundException("BuyerRequest not found: " + buyerRequestId));
 
-        String timestamp = LocalDateTime.now()
-                .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
-        String password = Base64.getEncoder().encodeToString(
-                (shortcode + passkey + timestamp).getBytes());
+        try {
+            String timestamp = LocalDateTime.now()
+                    .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
+            String password = Base64.getEncoder().encodeToString(
+                    (shortcode + passkey + timestamp).getBytes());
 
-        String token = getAccessToken();
+            String token = getAccessToken();
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setBearerAuth(token);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setBearerAuth(token);
 
-        Map<String, Object> body = new HashMap<>();
-        body.put("BusinessShortCode", shortcode);
-        body.put("Password", password);
-        body.put("Timestamp", timestamp);
-        body.put("TransactionType", "CustomerPayBillOnline");
-        body.put("Amount", request.getTotalAmount().intValue());
-        body.put("PartyA", phoneNumber);
-        body.put("PartyB", shortcode);
-        body.put("PhoneNumber", phoneNumber);
-        body.put("CallBackURL", callbackUrl);
-        body.put("AccountReference", "KilimoChain-" + buyerRequestId);
-        body.put("TransactionDesc", "Payment for harvest");
+            Map<String, Object> body = new HashMap<>();
+            body.put("BusinessShortCode", shortcode);
+            body.put("Password", password);
+            body.put("Timestamp", timestamp);
+            body.put("TransactionType", "CustomerPayBillOnline");
+            body.put("Amount", request.getTotalAmount().intValue());
+            body.put("PartyA", phoneNumber);
+            body.put("PartyB", shortcode);
+            body.put("PhoneNumber", phoneNumber);
+            body.put("CallBackURL", callbackUrl);
+            body.put("AccountReference", "KilimoChain-" + buyerRequestId);
+            body.put("TransactionDesc", "Payment for harvest");
 
-        HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, headers);
-        ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
-                stkUrl, HttpMethod.POST, entity, (Class<Map<String, Object>>) (Class<?>) Map.class);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, headers);
+            ResponseEntity<Map<String, Object>> response = restTemplate.exchange(
+                    stkUrl, HttpMethod.POST, entity, (Class<Map<String, Object>>) (Class<?>) Map.class);
 
-        Map<String, Object> responseBody = response.getBody();
-        if (responseBody == null) {
-            throw new RuntimeException("Failed to initiate STK push: empty response");
+            Map<String, Object> responseBody = response.getBody();
+            if (responseBody == null) {
+                throw new InvalidRequestException("Failed to initiate M-Pesa STK push: empty response");
+            }
+
+            // Store CheckoutRequestID so we can match the callback later
+            String checkoutRequestId = (String) responseBody.get("CheckoutRequestID");
+
+            Transaction tx = new Transaction();
+            tx.setBuyerRequest(request);
+            tx.setAmount(request.getTotalAmount());
+            tx.setStatus(TransactionStatus.PENDING);
+            tx.setMpesaReference(checkoutRequestId);
+            transactionRepository.save(tx);
+
+            log.info("STK Push initiated for buyerRequest: {} phone: {} checkoutId: {}",
+                    buyerRequestId, phoneNumber, checkoutRequestId);
+            return responseBody;
+        } catch (RestClientException e) {
+            log.error("M-Pesa STK push failed: {}", e.getMessage());
+            throw new InvalidRequestException("Failed to initiate M-Pesa payment: " + e.getMessage());
         }
-
-        // Store CheckoutRequestID so we can match the callback later
-        String checkoutRequestId = (String) responseBody.get("CheckoutRequestID");
-
-        Transaction tx = new Transaction();
-        tx.setBuyerRequest(request);
-        tx.setAmount(request.getTotalAmount());
-        tx.setStatus(TransactionStatus.PENDING);
-        tx.setMpesaReference(checkoutRequestId);
-        transactionRepository.save(tx);
-
-        log.info("STK Push initiated for buyerRequest: {} phone: {} checkoutId: {}",
-                buyerRequestId, phoneNumber, checkoutRequestId);
-        return responseBody;
     }
 
     @Transactional
@@ -144,7 +157,7 @@ public class MpesaService {
 
             // Idempotency: find transaction by the CheckoutRequestID we stored
             Transaction tx = transactionRepository.findByMpesaReference(checkoutRequestId)
-                    .orElseThrow(() -> new RuntimeException(
+                    .orElseThrow(() -> new ResourceNotFoundException(
                             "No pending transaction found for checkoutId: " + checkoutRequestId));
 
             if (tx.getStatus() == TransactionStatus.COMPLETED) {
