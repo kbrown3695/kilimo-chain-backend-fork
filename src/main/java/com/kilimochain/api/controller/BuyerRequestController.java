@@ -3,6 +3,7 @@ package com.kilimochain.api.controller;
 import com.kilimochain.api.dto.CreateBuyerRequestDTO;
 import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.enums.BuyerRequestStatus;
+import com.kilimochain.api.exception.ResourceNotFoundException;
 import com.kilimochain.api.repository.BuyerRepository;
 import com.kilimochain.api.repository.HarvestRepository;
 import com.kilimochain.api.service.BuyerRequestService;
@@ -29,9 +30,9 @@ public class BuyerRequestController {
         log.info("POST /api/buyer-requests");
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         var buyer = buyerRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Buyer not found: " + email));
+                .orElseThrow(() -> new ResourceNotFoundException("Buyer not found: " + email));
         var harvest = harvestRepository.findById(dto.getHarvestId())
-                .orElseThrow(() -> new RuntimeException("Harvest not found: " + dto.getHarvestId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Harvest not found: " + dto.getHarvestId()));
 
         BuyerRequest request = new BuyerRequest();
         request.setBuyer(buyer);
