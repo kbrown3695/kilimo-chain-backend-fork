@@ -2,6 +2,7 @@ package com.kilimochain.api.service;
 
 import com.kilimochain.api.entity.Harvest;
 import com.kilimochain.api.enums.HarvestStatus;
+import com.kilimochain.api.exception.ResourceNotFoundException;
 import com.kilimochain.api.repository.HarvestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +23,9 @@ public class HarvestService {
     @Transactional
     public Harvest addHarvest(Harvest harvest) {
         log.info("Adding harvest: {} for farmer ID: {}", harvest.getCropName(), harvest.getFarmer().getId());
+        if (harvest.getAvailableQuantity() == null) {
+            harvest.setAvailableQuantity(harvest.getQuantity());
+        }
         return harvestRepository.save(harvest);
     }
 
@@ -61,7 +65,7 @@ public class HarvestService {
             harvest.setStatus(status);
             log.info("Updated harvest ID: {} to status: {}", id, status);
             return harvestRepository.save(harvest);
-        }).orElseThrow(() -> new RuntimeException("Harvest not found with id: " + id));
+        }).orElseThrow(() -> new ResourceNotFoundException("Harvest not found with id: " + id));
     }
 
     @Transactional
@@ -95,13 +99,13 @@ public class HarvestService {
                 harvest.setCategory(category);
             log.info("Updated harvest ID: {}", id);
             return harvestRepository.save(harvest);
-        }).orElseThrow(() -> new RuntimeException("Harvest not found with id: " + id));
+        }).orElseThrow(() -> new ResourceNotFoundException("Harvest not found with id: " + id));
     }
 
     @Transactional
     public void deleteHarvest(Long id) {
         if (!harvestRepository.existsById(id)) {
-            throw new RuntimeException("Harvest not found with id: " + id);
+            throw new ResourceNotFoundException("Harvest not found with id: " + id);
         }
         harvestRepository.deleteById(id);
         log.info("Deleted harvest ID: {}", id);

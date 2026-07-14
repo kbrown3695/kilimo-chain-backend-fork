@@ -168,7 +168,9 @@ public class DataSeeder implements CommandLineRunner {
         harvest.setFarmer(farmer);
         harvest.setCropName(crops[j % crops.length]);
         harvest.setCategory("Cereals");
-        harvest.setQuantity(new BigDecimal(100 + (i * j * 50)));
+        BigDecimal quantity = new BigDecimal(100 + (i * j * 50));
+        harvest.setQuantity(quantity);
+        harvest.setAvailableQuantity(quantity);
         harvest.setUnit(units[j % units.length]);
         harvest.setQuantityKg(new BigDecimal(100 + (i * j * 50)));
         harvest.setPricePerUnit(new BigDecimal(50 + (j * 20)));

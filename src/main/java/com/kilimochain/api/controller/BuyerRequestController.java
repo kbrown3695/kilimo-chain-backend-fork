@@ -1,11 +1,15 @@
 package com.kilimochain.api.controller;
 
+import com.kilimochain.api.dto.CreateBuyerRequestDTO;
 import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.enums.BuyerRequestStatus;
+import com.kilimochain.api.repository.BuyerRepository;
+import com.kilimochain.api.repository.HarvestRepository;
 import com.kilimochain.api.service.BuyerRequestService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,10 +21,23 @@ import java.util.List;
 public class BuyerRequestController {
 
     private final BuyerRequestService buyerRequestService;
+    private final BuyerRepository buyerRepository;
+    private final HarvestRepository harvestRepository;
 
     @PostMapping
-    public ResponseEntity<BuyerRequest> create(@RequestBody BuyerRequest request) {
+    public ResponseEntity<BuyerRequest> create(@RequestBody CreateBuyerRequestDTO dto) {
         log.info("POST /api/buyer-requests");
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        var buyer = buyerRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Buyer not found: " + email));
+        var harvest = harvestRepository.findById(dto.getHarvestId())
+                .orElseThrow(() -> new RuntimeException("Harvest not found: " + dto.getHarvestId()));
+
+        BuyerRequest request = new BuyerRequest();
+        request.setBuyer(buyer);
+        request.setHarvest(harvest);
+        request.setQuantityRequested(dto.getQuantityRequested());
+
         return ResponseEntity.ok(buyerRequestService.createRequest(request));
     }
 

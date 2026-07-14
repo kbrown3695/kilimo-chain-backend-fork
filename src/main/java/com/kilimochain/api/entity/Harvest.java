@@ -34,6 +34,9 @@ public class Harvest {
     private BigDecimal quantity;
 
     @Column(nullable = false)
+    private BigDecimal availableQuantity;
+
+    @Column(nullable = false)
     private String unit;
 
     @Column(nullable = false)
