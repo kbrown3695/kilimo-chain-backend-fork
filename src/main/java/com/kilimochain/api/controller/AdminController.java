@@ -43,7 +43,7 @@ public class AdminController {
                 .map(admin -> {
                     String token = jwtUtil.generateToken(admin.getEmail(), admin.getRole().name());
                     return ResponseEntity.ok(new AuthResponse(
-                            token, admin.getEmail(), admin.getRole().name(), admin.getName()));
+                            admin.getId(), token, admin.getEmail(), admin.getRole().name(), admin.getName()));
                 })
                 .orElse(ResponseEntity.status(401).build());
     }

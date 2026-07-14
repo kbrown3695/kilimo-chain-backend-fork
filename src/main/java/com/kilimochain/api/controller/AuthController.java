@@ -27,7 +27,7 @@ public class AuthController {
         log.info("POST /api/auth/register - email: {}", buyer.getEmail());
         Buyer saved = buyerService.registerBuyer(buyer);
         String token = jwtUtil.generateToken(saved.getEmail(), "BUYER");
-        return ResponseEntity.ok(new AuthResponse(token, saved.getEmail(), "BUYER", saved.getName()));
+        return ResponseEntity.ok(new AuthResponse(saved.getId(), token, saved.getEmail(), "BUYER", saved.getName()));
     }
 
     @PostMapping("/login")
@@ -38,7 +38,7 @@ public class AuthController {
                 .filter(buyer -> passwordEncoder.matches(request.getPassword(), buyer.getPassword()))
                 .map(buyer -> {
                     String token = jwtUtil.generateToken(buyer.getEmail(), "BUYER");
-                    return ResponseEntity.ok(new AuthResponse(token, buyer.getEmail(), "BUYER", buyer.getName()));
+                    return ResponseEntity.ok(new AuthResponse(buyer.getId(), token, buyer.getEmail(), "BUYER", buyer.getName()));
                 })
                 .orElse(ResponseEntity.status(401).build());
     }

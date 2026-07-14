@@ -6,6 +6,7 @@ import com.kilimochain.api.repository.HarvestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,35 +19,43 @@ public class HarvestService {
 
     private final HarvestRepository harvestRepository;
 
+    @Transactional
     public Harvest addHarvest(Harvest harvest) {
         log.info("Adding harvest: {} for farmer ID: {}", harvest.getCropName(), harvest.getFarmer().getId());
         return harvestRepository.save(harvest);
     }
 
+    @Transactional(readOnly = true)
     public List<Harvest> getAvailableHarvests() {
         return harvestRepository.findByStatus(HarvestStatus.AVAILABLE);
     }
 
+    @Transactional(readOnly = true)
     public List<Harvest> getHarvestsByCounty(String county) {
         return harvestRepository.findByCountyAndStatus(county, HarvestStatus.AVAILABLE);
     }
 
+    @Transactional(readOnly = true)
     public List<Harvest> searchByCrop(String cropName) {
         return harvestRepository.findByCropNameContainingIgnoreCaseAndStatus(cropName, HarvestStatus.AVAILABLE);
     }
 
+    @Transactional(readOnly = true)
     public List<Harvest> getHarvestsByFarmer(Long farmerId) {
         return harvestRepository.findByFarmerId(farmerId);
     }
 
+    @Transactional(readOnly = true)
     public Optional<Harvest> getHarvestById(Long id) {
         return harvestRepository.findById(id);
     }
 
+    @Transactional(readOnly = true)
     public Optional<Harvest> getHarvestByIdWithFarmer(Long id) {
         return harvestRepository.findByIdWithFarmer(id);
     }
 
+    @Transactional
     public Harvest updateHarvestStatus(Long id, HarvestStatus status) {
         return harvestRepository.findById(id).map(harvest -> {
             harvest.setStatus(status);
@@ -55,9 +64,7 @@ public class HarvestService {
         }).orElseThrow(() -> new RuntimeException("Harvest not found with id: " + id));
     }
 
-    /**
-     * Update all fields of a harvest
-     */
+    @Transactional
     public Harvest updateHarvest(Harvest harvest) {
         log.info("Updating harvest ID: {} - Crop: {}, Qty: {}, Unit: {}, Price: {}",
                 harvest.getId(), harvest.getCropName(), harvest.getQuantity(),
@@ -65,9 +72,7 @@ public class HarvestService {
         return harvestRepository.save(harvest);
     }
 
-    /**
-     * Update harvest with specific fields
-     */
+    @Transactional
     public Harvest updateHarvest(Long id, String cropName, BigDecimal quantity, String unit,
             BigDecimal pricePerUnit, BigDecimal pricePerKg,
             BigDecimal quantityKg, String county, String category) {
@@ -93,9 +98,7 @@ public class HarvestService {
         }).orElseThrow(() -> new RuntimeException("Harvest not found with id: " + id));
     }
 
-    /**
-     * Delete a harvest (admin use only)
-     */
+    @Transactional
     public void deleteHarvest(Long id) {
         if (!harvestRepository.existsById(id)) {
             throw new RuntimeException("Harvest not found with id: " + id);
