@@ -19,4 +19,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
 
     @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.status = 'COMPLETED'")
     BigDecimal sumCompletedAmount();
+
+    @Query("SELECT h.cropName, SUM(t.amount) FROM Transaction t JOIN t.buyerRequest br JOIN br.harvest h WHERE t.status = 'COMPLETED' GROUP BY h.cropName ORDER BY SUM(t.amount) DESC")
+    List<Object[]> sumRevenueByTopCrops();
 }

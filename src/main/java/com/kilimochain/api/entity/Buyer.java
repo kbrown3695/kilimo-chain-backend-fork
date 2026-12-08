@@ -42,4 +42,17 @@ public class Buyer {
 
     @Column(updatable = false)
     private LocalDateTime registeredAt = LocalDateTime.now();
+
+    @Column(name = "two_factor_enabled", nullable = false, columnDefinition = "boolean default false")
+    private boolean twoFactorEnabled = false;
+
+    @Column(name = "two_factor_secret", length = 512)
+    private String twoFactorSecret;
+
+    @Column(name = "two_factor_backup_codes", length = 4096)
+    private String twoFactorBackupCodes;
+
+    @Column(name = "two_factor_confirmed_at")
+    private LocalDateTime twoFactorConfirmedAt;
+
 }

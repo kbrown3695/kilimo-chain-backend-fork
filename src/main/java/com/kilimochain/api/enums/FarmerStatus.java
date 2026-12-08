@@ -3,7 +3,8 @@ package com.kilimochain.api.enums;
 public enum FarmerStatus {
     ACTIVE("Active farmer"),
     INACTIVE("Inactive farmer"),
-    SUSPENDED("Account suspended");
+    SUSPENDED("Account suspended"),
+    REJECTED("Account rejected");
 
     private final String displayName;
 

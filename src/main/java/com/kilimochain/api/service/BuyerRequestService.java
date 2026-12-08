@@ -1,5 +1,6 @@
 package com.kilimochain.api.service;
 
+import com.kilimochain.api.dto.PaginatedResponse;
 import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.enums.BuyerRequestStatus;
 import com.kilimochain.api.enums.HarvestStatus;
@@ -10,6 +11,10 @@ import com.kilimochain.api.repository.BuyerRequestRepository;
 import com.kilimochain.api.repository.HarvestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +31,7 @@ public class BuyerRequestService {
     private final HarvestRepository harvestRepository;
 
     @Transactional
+    @CacheEvict(value = {"buyerRequests", "harvestRequests", "statusRequests"}, allEntries = true)
     public BuyerRequest createRequest(BuyerRequest request) {
         Long buyerId = request.getBuyer().getId();
         Long harvestId = request.getHarvest().getId();
@@ -69,8 +75,22 @@ public class BuyerRequestService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(value = "buyerRequests", key = "#buyerId + ':' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    public PaginatedResponse<BuyerRequest> getRequestsByBuyerPaginated(Long buyerId, Pageable pageable) {
+        Page<BuyerRequest> page = buyerRequestRepository.findByBuyerId(buyerId, pageable);
+        return mapPageToPaginatedResponse(page);
+    }
+
+    @Transactional(readOnly = true)
     public List<BuyerRequest> getRequestsByHarvest(Long harvestId) {
         return buyerRequestRepository.findByHarvestId(harvestId);
+    }
+
+    @Transactional(readOnly = true)
+    @Cacheable(value = "harvestRequests", key = "#harvestId + ':' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    public PaginatedResponse<BuyerRequest> getRequestsByHarvestPaginated(Long harvestId, Pageable pageable) {
+        Page<BuyerRequest> page = buyerRequestRepository.findByHarvestId(harvestId, pageable);
+        return mapPageToPaginatedResponse(page);
     }
 
     @Transactional(readOnly = true)
@@ -79,11 +99,19 @@ public class BuyerRequestService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(value = "statusRequests", key = "#status + ':' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    public PaginatedResponse<BuyerRequest> getRequestsByStatusPaginated(BuyerRequestStatus status, Pageable pageable) {
+        Page<BuyerRequest> page = buyerRequestRepository.findByStatus(status, pageable);
+        return mapPageToPaginatedResponse(page);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<BuyerRequest> getRequestById(Long id) {
         return buyerRequestRepository.findById(id);
     }
 
     @Transactional
+    @CacheEvict(value = {"buyerRequests", "harvestRequests", "statusRequests"}, allEntries = true)
     public BuyerRequest cancelRequest(Long id) {
         return buyerRequestRepository.findById(id).map(req -> {
             if (req.getStatus() == BuyerRequestStatus.CANCELLED || req.getStatus() == BuyerRequestStatus.PAID) {
@@ -103,6 +131,7 @@ public class BuyerRequestService {
     }
 
     @Transactional
+    @CacheEvict(value = {"buyerRequests", "harvestRequests", "statusRequests"}, allEntries = true)
     public BuyerRequest markAsPaid(Long id) {
         return buyerRequestRepository.findById(id).map(req -> {
             if (req.getStatus() != BuyerRequestStatus.PENDING) {
@@ -121,5 +150,17 @@ public class BuyerRequestService {
             log.info("Marked buyer request ID: {} as PAID", id);
             return buyerRequestRepository.save(req);
         }).orElseThrow(() -> new ResourceNotFoundException("Request not found: " + id));
+    }
+
+    private PaginatedResponse<BuyerRequest> mapPageToPaginatedResponse(Page<BuyerRequest> page) {
+        return new PaginatedResponse<>(
+                page.getContent(),
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements(),
+                page.getTotalPages(),
+                page.hasNext(),
+                page.hasPrevious()
+        );
     }
 }

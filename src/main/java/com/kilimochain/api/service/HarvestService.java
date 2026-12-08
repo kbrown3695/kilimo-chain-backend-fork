@@ -1,11 +1,16 @@
 package com.kilimochain.api.service;
 
+import com.kilimochain.api.dto.PaginatedResponse;
 import com.kilimochain.api.entity.Harvest;
 import com.kilimochain.api.enums.HarvestStatus;
 import com.kilimochain.api.exception.ResourceNotFoundException;
 import com.kilimochain.api.repository.HarvestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +26,7 @@ public class HarvestService {
     private final HarvestRepository harvestRepository;
 
     @Transactional
+    @CacheEvict(value = "harvests", allEntries = true)
     public Harvest addHarvest(Harvest harvest) {
         log.info("Adding harvest: {} for farmer ID: {}", harvest.getCropName(), harvest.getFarmer().getId());
         if (harvest.getAvailableQuantity() == null) {
@@ -34,9 +40,25 @@ public class HarvestService {
         return harvestRepository.findByStatus(HarvestStatus.AVAILABLE);
     }
 
+    @Cacheable(value = "harvests", key = "'all:' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    @Transactional(readOnly = true)
+    public PaginatedResponse<Harvest> getAvailableHarvestsPaginated(Pageable pageable) {
+        log.info("Fetching available harvests - page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
+        Page<Harvest> page = harvestRepository.findByStatus(HarvestStatus.AVAILABLE, pageable);
+        return mapPageToPaginatedResponse(page);
+    }
+
     @Transactional(readOnly = true)
     public List<Harvest> getHarvestsByCounty(String county) {
         return harvestRepository.findByCountyAndStatus(county, HarvestStatus.AVAILABLE);
+    }
+
+    @Cacheable(value = "harvests", key = "'county:' + #county + ':' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    @Transactional(readOnly = true)
+    public PaginatedResponse<Harvest> getHarvestsByCountyPaginated(String county, Pageable pageable) {
+        log.info("Fetching harvests by county: {} - page: {}", county, pageable.getPageNumber());
+        Page<Harvest> page = harvestRepository.findByCountyAndStatus(county, HarvestStatus.AVAILABLE, pageable);
+        return mapPageToPaginatedResponse(page);
     }
 
     @Transactional(readOnly = true)
@@ -44,9 +66,25 @@ public class HarvestService {
         return harvestRepository.findByCropNameContainingIgnoreCaseAndStatus(cropName, HarvestStatus.AVAILABLE);
     }
 
+    @Cacheable(value = "harvests", key = "'crop:' + #cropName + ':' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    @Transactional(readOnly = true)
+    public PaginatedResponse<Harvest> searchByCropPaginated(String cropName, Pageable pageable) {
+        log.info("Searching harvests by crop: {} - page: {}", cropName, pageable.getPageNumber());
+        Page<Harvest> page = harvestRepository.findByCropNameContainingIgnoreCaseAndStatus(cropName, HarvestStatus.AVAILABLE, pageable);
+        return mapPageToPaginatedResponse(page);
+    }
+
     @Transactional(readOnly = true)
     public List<Harvest> getHarvestsByFarmer(Long farmerId) {
         return harvestRepository.findByFarmerId(farmerId);
+    }
+
+    @Cacheable(value = "harvests", key = "'farmer:' + #farmerId + ':' + #pageable.pageNumber + ':' + #pageable.pageSize")
+    @Transactional(readOnly = true)
+    public PaginatedResponse<Harvest> getHarvestsByFarmerPaginated(Long farmerId, Pageable pageable) {
+        log.info("Fetching harvests by farmer: {} - page: {}", farmerId, pageable.getPageNumber());
+        Page<Harvest> page = harvestRepository.findByFarmerId(farmerId, pageable);
+        return mapPageToPaginatedResponse(page);
     }
 
     @Transactional(readOnly = true)
@@ -60,6 +98,7 @@ public class HarvestService {
     }
 
     @Transactional
+    @CacheEvict(value = "harvests", allEntries = true)
     public Harvest updateHarvestStatus(Long id, HarvestStatus status) {
         return harvestRepository.findById(id).map(harvest -> {
             harvest.setStatus(status);
@@ -69,6 +108,7 @@ public class HarvestService {
     }
 
     @Transactional
+    @CacheEvict(value = "harvests", allEntries = true)
     public Harvest updateHarvest(Harvest harvest) {
         log.info("Updating harvest ID: {} - Crop: {}, Qty: {}, Unit: {}, Price: {}",
                 harvest.getId(), harvest.getCropName(), harvest.getQuantity(),
@@ -77,6 +117,7 @@ public class HarvestService {
     }
 
     @Transactional
+    @CacheEvict(value = "harvests", allEntries = true)
     public Harvest updateHarvest(Long id, String cropName, BigDecimal quantity, String unit,
             BigDecimal pricePerUnit, BigDecimal pricePerKg,
             BigDecimal quantityKg, String county, String category) {
@@ -103,11 +144,24 @@ public class HarvestService {
     }
 
     @Transactional
+    @CacheEvict(value = "harvests", allEntries = true)
     public void deleteHarvest(Long id) {
         if (!harvestRepository.existsById(id)) {
             throw new ResourceNotFoundException("Harvest not found with id: " + id);
         }
         harvestRepository.deleteById(id);
         log.info("Deleted harvest ID: {}", id);
+    }
+
+    private PaginatedResponse<Harvest> mapPageToPaginatedResponse(Page<Harvest> page) {
+        return new PaginatedResponse<>(
+                page.getContent(),
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements(),
+                page.getTotalPages(),
+                page.hasNext(),
+                page.hasPrevious()
+        );
     }
 }

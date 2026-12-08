@@ -44,3 +44,7 @@ application-*.yaml
 *.err
 logs/
 *.gz
+### docs & *.md files
+docs
+*.md
+*.txt

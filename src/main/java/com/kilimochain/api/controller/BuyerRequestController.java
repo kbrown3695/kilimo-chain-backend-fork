@@ -1,6 +1,7 @@
 package com.kilimochain.api.controller;
 
 import com.kilimochain.api.dto.CreateBuyerRequestDTO;
+import com.kilimochain.api.dto.PaginatedResponse;
 import com.kilimochain.api.entity.BuyerRequest;
 import com.kilimochain.api.enums.BuyerRequestStatus;
 import com.kilimochain.api.exception.ResourceNotFoundException;
@@ -9,6 +10,9 @@ import com.kilimochain.api.repository.HarvestRepository;
 import com.kilimochain.api.service.BuyerRequestService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -48,16 +52,40 @@ public class BuyerRequestController {
         return ResponseEntity.ok(buyerRequestService.getRequestsByBuyer(buyerId));
     }
 
+    @GetMapping("/buyer/{buyerId}/paginated")
+    public ResponseEntity<PaginatedResponse<BuyerRequest>> getByBuyerPaginated(
+            @PathVariable Long buyerId,
+            @PageableDefault(size = 10, page = 0, sort = "requestedAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        log.info("GET /api/buyer-requests/buyer/{}/paginated - page: {}, size: {}", buyerId, pageable.getPageNumber(), pageable.getPageSize());
+        return ResponseEntity.ok(buyerRequestService.getRequestsByBuyerPaginated(buyerId, pageable));
+    }
+
     @GetMapping("/harvest/{harvestId}")
     public ResponseEntity<List<BuyerRequest>> getByHarvest(@PathVariable Long harvestId) {
         log.info("GET /api/buyer-requests/harvest/{}", harvestId);
         return ResponseEntity.ok(buyerRequestService.getRequestsByHarvest(harvestId));
     }
 
+    @GetMapping("/harvest/{harvestId}/paginated")
+    public ResponseEntity<PaginatedResponse<BuyerRequest>> getByHarvestPaginated(
+            @PathVariable Long harvestId,
+            @PageableDefault(size = 10, page = 0, sort = "requestedAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        log.info("GET /api/buyer-requests/harvest/{}/paginated - page: {}, size: {}", harvestId, pageable.getPageNumber(), pageable.getPageSize());
+        return ResponseEntity.ok(buyerRequestService.getRequestsByHarvestPaginated(harvestId, pageable));
+    }
+
     @GetMapping("/status/{status}")
     public ResponseEntity<List<BuyerRequest>> getByStatus(@PathVariable BuyerRequestStatus status) {
         log.info("GET /api/buyer-requests/status/{}", status);
         return ResponseEntity.ok(buyerRequestService.getRequestsByStatus(status));
+    }
+
+    @GetMapping("/status/{status}/paginated")
+    public ResponseEntity<PaginatedResponse<BuyerRequest>> getByStatusPaginated(
+            @PathVariable BuyerRequestStatus status,
+            @PageableDefault(size = 10, page = 0, sort = "requestedAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        log.info("GET /api/buyer-requests/status/{}/paginated - page: {}, size: {}", status, pageable.getPageNumber(), pageable.getPageSize());
+        return ResponseEntity.ok(buyerRequestService.getRequestsByStatusPaginated(status, pageable));
     }
 
     @GetMapping("/{id}")

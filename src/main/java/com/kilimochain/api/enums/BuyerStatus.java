@@ -3,7 +3,8 @@ package com.kilimochain.api.enums;
 public enum BuyerStatus {
     ACTIVE("Active account"),
     INACTIVE("Inactive account"),
-    SUSPENDED("Account suspended");
+    SUSPENDED("Account suspended"),
+    REJECTED("Account rejected");
 
     private final String displayName;
 

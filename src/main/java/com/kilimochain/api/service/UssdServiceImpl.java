@@ -98,6 +98,7 @@ public class UssdServiceImpl implements UssdService {
         }
 
         return switch (session.flow) {
+            case "LANGUAGE" -> languageStep(sessionId, session, msisdn, last);
             case "REGISTER" -> registerStep(sessionId, session, msisdn, last);
             case "HARVEST" -> harvestStep(sessionId, session, msisdn, last);
             case "MY_HARVESTS" -> myHarvestsStep(sessionId, session, msisdn, last);
@@ -113,9 +114,9 @@ public class UssdServiceImpl implements UssdService {
     private String handleMainMenu(Session session, String msisdn, String input) {
         return switch (input) {
             case "1" -> {
-                session.flow = "REGISTER";
+                session.flow = "LANGUAGE";
                 session.step = 1;
-                yield prompt(session);
+                yield languageSelection(session);
             }
             case "2" -> profileResponse(msisdn);
             case "3" -> {
@@ -140,9 +141,58 @@ public class UssdServiceImpl implements UssdService {
         };
     }
 
+    // ── LANGUAGE SELECTION flow ─────────────────────────────────────
+
+    private String languageSelection(Session session) {
+        return "CON Select Language:\n\n" +
+                "1. English\n" +
+                "2. Swahili (Kiswahili)\n\n" +
+                "0. Back\n" +
+                "00. Main Menu";
+    }
+
+    private String languageStep(String sessionId, Session session, String msisdn, String last) {
+        return switch (last) {
+            case "1" -> {
+                session.data.put("language", "EN");
+                session.flow = "REGISTER";
+                session.step = 1;
+                yield prompt(session);
+            }
+            case "2" -> {
+                session.data.put("language", "SW");
+                session.flow = "REGISTER";
+                session.step = 1;
+                yield prompt(session);
+            }
+            default -> {
+                session.reset();
+                yield MAIN_MENU;
+            }
+        };
+    }
+
     // ── back navigation ───────────────────────────────────────────────
 
     private String goBack(String sessionId, Session session) {
+        // LANGUAGE: step 1 → main menu
+        if ("LANGUAGE".equals(session.flow)) {
+            session.reset();
+            return MAIN_MENU;
+        }
+
+        // REGISTER: step 1 → language selection, step 2+ → step-1
+        if ("REGISTER".equals(session.flow)) {
+            if (session.step <= 1) {
+                session.flow = "LANGUAGE";
+                session.step = 1;
+                return languageSelection(session);
+            }
+            session.step--;
+            session.data.remove(dataKey(session.flow, session.step + 1));
+            return prompt(session);
+        }
+
         // MY_HARVESTS: step 1 (list) → main menu, step 2 (detail) → list
         if ("MY_HARVESTS".equals(session.flow)) {
             if (session.step <= 1) {
@@ -176,7 +226,7 @@ public class UssdServiceImpl implements UssdService {
             return buildHarvestDetailScreen(session);
         }
 
-        // Standard flows (REGISTER, HARVEST)
+        // Standard flows (HARVEST)
         if (session.step <= 1) {
             session.reset();
             return MAIN_MENU;
@@ -225,10 +275,11 @@ public class UssdServiceImpl implements UssdService {
     // ── REGISTER flow ────────────────────────────────────────────────
 
     private String registerStep(String sessionId, Session session, String msisdn, String last) {
+        String lang = session.data.getOrDefault("language", "EN");
         return switch (session.step) {
 
             case 1 -> {
-                String err = validateName(last);
+                String err = validateName(last, lang);
                 if (err != null)
                     yield error(err, session);
                 session.data.put(dataKey(session.flow, 1), last);
@@ -237,7 +288,7 @@ public class UssdServiceImpl implements UssdService {
             }
 
             case 2 -> {
-                String err = validateCounty(last);
+                String err = validateCounty(last, lang);
                 if (err != null)
                     yield error(err, session);
                 session.data.put(dataKey(session.flow, 2), last.trim());
@@ -246,28 +297,44 @@ public class UssdServiceImpl implements UssdService {
             }
 
             case 3 -> {
-                String err = validateLocation(last);
+                String err = validateLocation(last, lang);
+                if (err != null)
+                    yield error(err, session);
+                session.data.put(dataKey(session.flow, 3), last.trim());
+                session.step = 4;
+                yield prompt(session);
+            }
+
+            case 4 -> {
+                String err = validateIdNumber(last, lang);
                 if (err != null)
                     yield error(err, session);
                 if (farmerService.getFarmerByPhone(msisdn).isPresent()) {
                     sessionStore.end(sessionId);
-                    yield "END You are already registered on KilimoChain.";
+                    yield "SW".equals(lang)
+                        ? "END Tayari umejisajili kwenye KilimoChain."
+                        : "END You are already registered on KilimoChain.";
                 }
                 Farmer farmer = new Farmer();
                 farmer.setName(session.data.get(dataKey("REGISTER", 1)));
                 farmer.setCounty(session.data.get(dataKey("REGISTER", 2)));
-                farmer.setLocation(last.trim());
+                farmer.setLocation(session.data.get(dataKey("REGISTER", 3)));
+                farmer.setIdNumber(last.trim());
                 farmer.setPhoneNumber(msisdn);
                 try {
                     farmerService.registerFarmer(farmer);
                     sessionStore.end(sessionId);
-                    yield "END Registration successful!\nWelcome, " + farmer.getName() + ".";
+                    yield "SW".equals(lang)
+                        ? "END Usajili umefanikiwa!\nKaribuni, " + farmer.getName() + "."
+                        : "END Registration successful!\nWelcome, " + farmer.getName() + ".";
                 } catch (RuntimeException ex) {
                     sessionStore.end(sessionId);
                     yield "END " + ex.getMessage();
                 } catch (Exception ex) {
                     sessionStore.end(sessionId);
-                    yield "END Registration failed. Please try again.";
+                    yield "SW".equals(lang)
+                        ? "END Usajili haukufanikiwa. Tafadhali jaribu tena."
+                        : "END Registration failed. Please try again.";
                 }
             }
 
@@ -869,35 +936,81 @@ public class UssdServiceImpl implements UssdService {
     // ── prompt builder ────────────────────────────────────────────────
 
     private String prompt(Session session) {
-        String text = switch (session.flow + "_" + session.step) {
-            case "REGISTER_1" -> "Enter Full Name:\n(letters only, e.g. John Mwangi)";
-            case "REGISTER_2" -> "Enter County:\n(e.g. Nakuru, Kisumu, Meru)";
-            case "REGISTER_3" -> "Enter Location:\n(e.g. Rongai Town)";
-            case "HARVEST_1" -> "Enter Crop Name:\n(e.g. Maize, Tomatoes,\nAvocado, Sukuma Wiki)";
-            case "HARVEST_2" -> "Enter Quantity:\n(numbers only, e.g. 110)";
-            case "HARVEST_3" -> "Select Unit:\n1. KG\n2. BAGS\n3. TONS";
-            case "HARVEST_4" -> "Enter bag weight in KG:\n(e.g. 90 for 90kg bag)";
-            case "HARVEST_5" -> "Enter Price Per Unit (KES):\n(price per bag/kg/ton)";
-            case "HARVEST_6" -> "Review summary above.";
-            default -> "Select an option:";
-        };
-        return "CON " + text + "\n\n0. Back\n00. Main Menu";
+        String lang = session.data.getOrDefault("language", "EN");
+        String text;
+
+        if ("SW".equals(lang)) {
+            text = switch (session.flow + "_" + session.step) {
+                case "REGISTER_1" -> "Ingiza Jina Lako:\n(herufi tu, mf. John Mwangi)";
+                case "REGISTER_2" -> "Ingiza Kaunti:\n(mf. Nakuru, Kisumu, Meru)";
+                case "REGISTER_3" -> "Ingiza Mahali:\n(mf. Rongai Town)";
+                case "REGISTER_4" -> "Ingiza Namba ya Kitambulisho:\n(mf. 12345678)";
+                case "HARVEST_1" -> "Ingiza Jina la Zao:\n(mf. Mahindi, Nyanya,\nMvua, Sukuma Wiki)";
+                case "HARVEST_2" -> "Ingiza Kiasi:\n(nambari tu, mf. 110)";
+                case "HARVEST_3" -> "Chagua Kipimo:\n1. KG\n2. MAGUNIA\n3. TANI";
+                case "HARVEST_4" -> "Ingiza Uzani wa Gunia (KG):\n(mf. 90 kwa gunia 90kg)";
+                case "HARVEST_5" -> "Ingiza Bei Kwa Kipimo (KES):\n(bei kwa gunia/kg/tani)";
+                case "HARVEST_6" -> "Kagua muhtasari hapo juu.";
+                default -> "Chagua chaguo:";
+            };
+        } else {
+            text = switch (session.flow + "_" + session.step) {
+                case "REGISTER_1" -> "Enter Full Name:\n(letters only, e.g. John Mwangi)";
+                case "REGISTER_2" -> "Enter County:\n(e.g. Nakuru, Kisumu, Meru)";
+                case "REGISTER_3" -> "Enter Location:\n(e.g. Rongai Town)";
+                case "REGISTER_4" -> "Enter ID Number:\n(e.g. 12345678)";
+                case "HARVEST_1" -> "Enter Crop Name:\n(e.g. Maize, Tomatoes,\nAvocado, Sukuma Wiki)";
+                case "HARVEST_2" -> "Enter Quantity:\n(numbers only, e.g. 110)";
+                case "HARVEST_3" -> "Select Unit:\n1. KG\n2. BAGS\n3. TONS";
+                case "HARVEST_4" -> "Enter bag weight in KG:\n(e.g. 90 for 90kg bag)";
+                case "HARVEST_5" -> "Enter Price Per Unit (KES):\n(price per bag/kg/ton)";
+                case "HARVEST_6" -> "Review summary above.";
+                default -> "Select an option:";
+            };
+        }
+
+        String backLabel = "SW".equals(lang) ? "Nyuma" : "Back";
+        String menuLabel = "SW".equals(lang) ? "Menyu" : "Menu";
+        return "CON " + text + "\n\n0. " + backLabel + "\n00. " + menuLabel;
     }
 
     private String error(String message, Session session) {
-        String text = switch (session.flow + "_" + session.step) {
-            case "REGISTER_1" -> "Enter Full Name:";
-            case "REGISTER_2" -> "Enter County:";
-            case "REGISTER_3" -> "Enter Location:";
-            case "HARVEST_1" -> "Enter Crop Name:";
-            case "HARVEST_2" -> "Enter Quantity:";
-            case "HARVEST_3" -> "Select Unit (1.KG 2.BAGS 3.TONS):";
-            case "HARVEST_4" -> "Enter bag weight in KG:";
-            case "HARVEST_5" -> "Enter Price Per Unit (KES):";
-            case "HARVEST_6" -> "Enter 1 to confirm:";
-            default -> "Try again:";
-        };
-        return "CON " + message + "\n\n" + text + "\n\n0. Back\n00. Main Menu";
+        String lang = session.data.getOrDefault("language", "EN");
+        String text;
+
+        if ("SW".equals(lang)) {
+            text = switch (session.flow + "_" + session.step) {
+                case "REGISTER_1" -> "Ingiza Jina Lako:";
+                case "REGISTER_2" -> "Ingiza Kaunti:";
+                case "REGISTER_3" -> "Ingiza Mahali:";
+                case "REGISTER_4" -> "Ingiza Namba ya Kitambulisho:";
+                case "HARVEST_1" -> "Ingiza Jina la Zao:";
+                case "HARVEST_2" -> "Ingiza Kiasi:";
+                case "HARVEST_3" -> "Chagua Kipimo (1.KG 2.MAGUNIA 3.TANI):";
+                case "HARVEST_4" -> "Ingiza Uzani wa Gunia (KG):";
+                case "HARVEST_5" -> "Ingiza Bei Kwa Kipimo (KES):";
+                case "HARVEST_6" -> "Ingiza 1 kukubali:";
+                default -> "Jaribu tena:";
+            };
+        } else {
+            text = switch (session.flow + "_" + session.step) {
+                case "REGISTER_1" -> "Enter Full Name:";
+                case "REGISTER_2" -> "Enter County:";
+                case "REGISTER_3" -> "Enter Location:";
+                case "REGISTER_4" -> "Enter ID Number:";
+                case "HARVEST_1" -> "Enter Crop Name:";
+                case "HARVEST_2" -> "Enter Quantity:";
+                case "HARVEST_3" -> "Select Unit (1.KG 2.BAGS 3.TONS):";
+                case "HARVEST_4" -> "Enter bag weight in KG:";
+                case "HARVEST_5" -> "Enter Price Per Unit (KES):";
+                case "HARVEST_6" -> "Enter 1 to confirm:";
+                default -> "Try again:";
+            };
+        }
+
+        String backLabel = "SW".equals(lang) ? "Nyuma" : "Back";
+        String menuLabel = "SW".equals(lang) ? "Menyu" : "Menu";
+        return "CON " + message + "\n\n" + text + "\n\n0. " + backLabel + "\n00. " + menuLabel;
     }
 
     private String dataKey(String flow, int step) {
@@ -974,37 +1087,66 @@ public class UssdServiceImpl implements UssdService {
 
     // ── validators ────────────────────────────────────────────────────
 
-    private String validateName(String v) {
+    private String validateName(String v, String lang) {
         v = v.trim();
         if (v.isEmpty())
-            return "Name cannot be empty.";
+            return "SW".equals(lang) ? "Jina haliwezi kuwa tupu." : "Name cannot be empty.";
         if (v.length() < 2)
-            return "Name is too short (min 2 chars).";
+            return "SW".equals(lang) ? "Jina ni fupi sana (min 2 herufi)." : "Name is too short (min 2 chars).";
         if (v.length() > 50)
-            return "Name is too long (max 50 chars).";
+            return "SW".equals(lang) ? "Jina ni ndefu sana (max 50 herufi)." : "Name is too long (max 50 chars).";
         if (!v.matches("[a-zA-Z ]+"))
-            return "Name must contain letters only.";
+            return "SW".equals(lang) ? "Jina lazima liwe na herufi tu." : "Name must contain letters only.";
+        return null;
+    }
+
+    private String validateName(String v) {
+        return validateName(v, "EN");
+    }
+
+    private String validateCounty(String v, String lang) {
+        v = v.trim();
+        if (v.isEmpty())
+            return "SW".equals(lang) ? "Kaunti haiwezi kuwa tupu." : "County cannot be empty.";
+        if (!KENYAN_COUNTIES.contains(v.toLowerCase()))
+            return "SW".equals(lang)
+                ? "Kaunti si sahihi. Ingiza kaunti\nhalali ya Kenya."
+                : "Invalid county. Enter a valid\nKenyan county name.";
         return null;
     }
 
     private String validateCounty(String v) {
+        return validateCounty(v, "EN");
+    }
+
+    private String validateLocation(String v, String lang) {
         v = v.trim();
         if (v.isEmpty())
-            return "County cannot be empty.";
-        if (!KENYAN_COUNTIES.contains(v.toLowerCase()))
-            return "Invalid county. Enter a valid\nKenyan county name.";
+            return "SW".equals(lang) ? "Mahali haiwezi kuwa tupu." : "Location cannot be empty.";
+        if (v.length() < 2)
+            return "SW".equals(lang) ? "Mahali ni fupi sana (min 2 herufi)." : "Location is too short (min 2 chars).";
+        if (v.length() > 100)
+            return "SW".equals(lang) ? "Mahali ni ndefu sana (max 100 herufi)." : "Location is too long (max 100 chars).";
         return null;
     }
 
     private String validateLocation(String v) {
+        return validateLocation(v, "EN");
+    }
+
+    private String validateIdNumber(String v, String lang) {
         v = v.trim();
         if (v.isEmpty())
-            return "Location cannot be empty.";
-        if (v.length() < 2)
-            return "Location is too short (min 2 chars).";
-        if (v.length() > 100)
-            return "Location is too long (max 100 chars).";
+            return "SW".equals(lang) ? "Namba ya ID haiwezi kuwa tupu." : "ID number cannot be empty.";
+        if (v.length() < 5)
+            return "SW".equals(lang) ? "ID ni fupi sana (min 5 herufi)." : "ID number is too short (min 5 chars).";
+        if (v.length() > 20)
+            return "SW".equals(lang) ? "ID ni ndefu sana (max 20 herufi)." : "ID number is too long (max 20 chars).";
         return null;
+    }
+
+    private String validateIdNumber(String v) {
+        return validateIdNumber(v, "EN");
     }
 
     private String validateCropName(String v) {

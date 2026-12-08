@@ -24,6 +24,9 @@ public class Farmer {
     @Column(nullable = false, unique = true)
     private String phoneNumber;
 
+    @Column(nullable = false, unique = true)
+    private String idNumber;
+
     @Column(nullable = false)
     private String county;
 

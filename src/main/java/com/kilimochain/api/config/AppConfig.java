@@ -25,7 +25,8 @@ public class AppConfig {
             public void addCorsMappings(@NonNull CorsRegistry registry) {
                 String[] origins = {
                     "http://localhost:5173",
-                    "http://localhost:5174"
+                    "http://localhost:5174",
+                    " https://unchalky-virgen-tenebrous.ngrok-free.dev"
                 };
                 registry.addMapping("/api/**")
                         .allowedOrigins(origins)
